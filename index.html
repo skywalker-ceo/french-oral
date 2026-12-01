@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>French 3 Oral Trainer</title>
+<style>
+:root { color-scheme: light; --bg:#f6f7fb; --card:#fff; --ink:#1d2433; --mute:#667085; --line:#e4e7ec; --accent:#2f5bea; --good:#12805c; --warn:#b54708; --bad:#c01048; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: -apple-system, "Segoe UI", Arial, sans-serif; background:var(--bg); color:var(--ink); font-size:15px; }
+header { background:var(--card); border-bottom:1px solid var(--line); padding:12px 16px; position:sticky; top:0; z-index:5; }
+header h1 { font-size:17px; margin:0 0 2px; }
+header .sub { color:var(--mute); font-size:13px; }
+nav { display:flex; gap:6px; overflow-x:auto; padding:10px 16px; background:var(--card); border-bottom:1px solid var(--line); position:sticky; top:58px; z-index:4; }
+nav button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 12px; font-size:13px; cursor:pointer; white-space:nowrap; color:var(--ink); }
+nav button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+main { padding:16px; max-width:860px; margin:0 auto; }
+section { display:none; }
+section.on { display:block; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:12px; }
+.card h2 { font-size:15px; margin:0 0 8px; }
+.row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.btn { border:1px solid var(--line); background:#fff; border-radius:8px; padding:8px 12px; font-size:14px; cursor:pointer; color:var(--ink); }
+.btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+.btn.good { background:var(--good); border-color:var(--good); color:#fff; }
+.btn.bad { background:#fff; border-color:var(--bad); color:var(--bad); }
+.btn:disabled { opacity:.5; cursor:default; }
+.mute { color:var(--mute); font-size:13px; }
+.kw { display:inline-block; background:#eef2ff; color:#2c3e9a; border-radius:6px; padding:3px 8px; margin:3px 4px 3px 0; font-size:14px; }
+.part-title { font-weight:600; }
+.target { color:var(--mute); font-size:12px; margin-left:6px; }
+.fr { font-size:16px; line-height:1.5; }
+.hidden { display:none; }
+textarea, input[type=text] { width:100%; border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; font-family:inherit; color:var(--ink); background:#fff; }
+textarea { min-height:90px; resize:vertical; }
+.big-timer { font-size:54px; font-weight:700; text-align:center; font-variant-numeric: tabular-nums; margin:6px 0; }
+.now-part { text-align:center; font-size:16px; margin-bottom:6px; }
+.bar { height:8px; background:var(--line); border-radius:99px; overflow:hidden; }
+.bar > div { height:100%; background:var(--accent); width:0; }
+.flash { font-size:18px; line-height:1.5; min-height:60px; }
+.stats { display:grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap:10px; }
+.stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; }
+.stat .n { font-size:24px; font-weight:700; }
+.stat .l { color:var(--mute); font-size:12px; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { text-align:left; padding:6px 4px; border-bottom:1px solid var(--line); vertical-align:top; }
+.chips span { display:inline-block; padding:2px 8px; border-radius:99px; font-size:12px; margin-left:6px; }
+.box0 { background:#fdecec; color:var(--bad); } .box1 { background:#fff4e5; color:var(--warn); } .box2 { background:#eef2ff; color:#2c3e9a; } .box3 { background:#e7f6ef; color:var(--good); }
+.check-out { white-space:pre-wrap; font-size:14px; line-height:1.5; background:#fafbff; border:1px solid var(--line); border-radius:8px; padding:10px; }
+.todo label { display:flex; gap:8px; align-items:flex-start; padding:6px 0; }
+.daybars { display:flex; gap:4px; align-items:flex-end; height:80px; margin-top:8px; }
+.daybars div { flex:1; background:#c7d2fe; border-radius:4px 4px 0 0; min-height:2px; position:relative; }
+.daybars div.today { background:var(--accent); }
+.daylabels { display:flex; gap:4px; font-size:10px; color:var(--mute); }
+.daylabels span { flex:1; text-align:center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>French 3 Oral Trainer: Salomon</h1>
+  <div class="sub" id="countdown"></div>
+</header>
+<nav id="nav">
+  <button data-s="today" class="on">Today</button>
+  <button data-s="cue">Cue card</button>
+  <button data-s="timer">Timed run</button>
+  <button data-s="anchors">Anchor sentences</button>
+  <button data-s="check">Check my French</button>
+  <button data-s="words">Pronunciation</button>
+  <button data-s="qa">Questions</button>
+  <button data-s="script">Script (edit)</button>
+  <button data-s="progress">Progress</button>
+</nav>
+<main>
+
+<section id="today" class="on">
+  <div class="card">
+    <h2>Today's plan</h2>
+    <div id="planText" class="fr"></div>
+  </div>
+  <div class="card todo">
+    <h2>Daily checklist</h2>
+    <div id="todoList"></div>
+    <div class="mute">Ticks reset every day. A day counts towards your streak when you log a timed run or finish an anchor drill.</div>
+  </div>
+  <div class="card">
+    <h2>How to practise (no word-for-word memorising)</h2>
+    <div class="fr" style="font-size:14px">
+      1. Learn only the <b>anchor sentences</b> by heart. They carry the grammar points.<br>
+      2. Speak everything else from the <b>cue card</b> keywords, in your own simple French.<br>
+      3. Always out loud, timed. Target 4:30 to 5:00.<br>
+      4. Dictate one run with your phone's French dictation, paste it in <b>Check my French</b>, fix only those errors.
+    </div>
+  </div>
+</section>
+
+<section id="cue">
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">Cue card</h2>
+      <button class="btn" id="toggleAllText">Show full text</button>
+    </div>
+    <div class="mute">Speak each part from the keywords. Tap a part to peek at the full text if you get stuck.</div>
+  </div>
+  <div id="cueList"></div>
+</section>
+
+<section id="timer">
+  <div class="card">
+    <div class="now-part" id="nowPart">Ready: press Start and speak</div>
+    <div class="big-timer" id="clock">0:00</div>
+    <div class="bar"><div id="clockBar"></div></div>
+    <div class="row" style="justify-content:center;margin-top:12px">
+      <button class="btn primary" id="startBtn">Start</button>
+      <button class="btn" id="stopBtn" disabled>Stop</button>
+      <button class="btn" id="resetBtn">Reset</button>
+    </div>
+    <div class="mute" style="text-align:center;margin-top:8px">Part markers follow the target split: intro 0:20, company 1:00, product 1:15, comparison 1:15, price 0:45, conclusion 0:25 (5:00 total).</div>
+    <div id="cueMini" style="margin-top:10px"></div>
+  </div>
+  <div class="card hidden" id="logCard">
+    <h2>Log this run</h2>
+    <div class="mute" id="logTime"></div>
+    <div class="row" style="margin:8px 0">
+      <span>How did it go?</span>
+      <select id="rating" class="btn">
+        <option value="1">1: lots of blanks</option>
+        <option value="2">2: several stops</option>
+        <option value="3" selected>3: OK, some hesitation</option>
+        <option value="4">4: smooth</option>
+        <option value="5">5: exam-ready</option>
+      </select>
+    </div>
+    <input type="text" id="runNote" placeholder="Note: where did you get stuck? (optional)">
+    <div class="row" style="margin-top:8px"><button class="btn good" id="saveRun">Save run</button><button class="btn" id="discardRun">Discard</button></div>
+  </div>
+</section>
+
+<section id="anchors">
+  <div class="card">
+    <h2>Anchor drill</h2>
+    <div class="mute" id="anchorInfo"></div>
+    <div class="mute" style="margin:8px 0 4px">Say it in French, out loud:</div>
+    <div class="flash" id="flashEn"></div>
+    <div class="flash fr hidden" id="flashFr" style="color:var(--accent)"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn primary" id="revealBtn">Reveal</button>
+      <button class="btn" id="listenBtn">Listen</button>
+      <button class="btn good hidden" id="gotBtn">Got it</button>
+      <button class="btn bad hidden" id="missBtn">Not yet</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>All anchor sentences</h2>
+    <div class="mute">Levels: 0 new · 1 learning · 2 almost · 3 mastered. "Got it" moves a sentence up a level, "Not yet" sends it back to 0.</div>
+    <table id="anchorTable"></table>
+  </div>
+</section>
+
+<section id="check">
+  <div class="card">
+    <h2>Check my French</h2>
+    <div class="mute">Paste what you said (phone dictation in French works well) or type a part. You get strict exam-style corrections: every accent, agreement and article counts.</div>
+    <div class="row" style="margin:8px 0">
+      <button class="btn" id="dictateBtn">Dictate here (if your browser allows the mic)</button>
+      <span class="mute" id="dictateStatus"></span>
+    </div>
+    <textarea id="checkInput" placeholder="Collez votre texte ici…"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn primary" id="checkBtn">Check</button><span class="mute" id="checkStatus"></span></div>
+  </div>
+  <div class="card hidden" id="checkCard">
+    <h2>Corrections</h2>
+    <div class="check-out" id="checkOut"></div>
+  </div>
+  <div class="card">
+    <h2>Past checks</h2>
+    <div id="checkHistory" class="mute">None yet.</div>
+  </div>
+</section>
+
+<section id="words">
+  <div class="card">
+    <h2>Tricky words</h2>
+    <div class="mute">Tap Listen, repeat out loud three times. Mark a word when it's easy.</div>
+  </div>
+  <div id="wordList"></div>
+</section>
+
+<section id="qa">
+  <div class="card">
+    <h2>Likely questions</h2>
+    <div class="mute">Answer out loud first, then reveal the frame. Edit the frames in Script (edit) so they match your real answers.</div>
+    <div class="row" style="margin-top:8px"><button class="btn primary" id="randQ">Random question</button></div>
+    <div class="flash" id="qText" style="margin-top:10px"></div>
+    <div class="flash fr hidden" id="aText" style="color:var(--accent)"></div>
+    <div class="row"><button class="btn hidden" id="revealA">Reveal answer frame</button><button class="btn hidden" id="listenA">Listen</button></div>
+  </div>
+</section>
+
+<section id="script">
+  <div class="card">
+    <h2>Edit your script</h2>
+    <div class="mute">Keywords: separate with commas. When parts 4 to 6 are corrected, paste them here and add their anchor sentences below.</div>
+  </div>
+  <div id="scriptEdit"></div>
+  <div class="card">
+    <h2>Anchor sentences (English prompt | French)</h2>
+    <div class="mute">One per line, format: English prompt | French sentence</div>
+    <textarea id="anchorEdit" style="min-height:200px"></textarea>
+  </div>
+  <div class="card">
+    <h2>Question frames (question | answer)</h2>
+    <textarea id="qaEdit" style="min-height:140px"></textarea>
+  </div>
+  <div class="card">
+    <h2>Tricky words (comma separated)</h2>
+    <textarea id="wordsEdit"></textarea>
+  </div>
+  <div class="row" style="margin-bottom:12px">
+    <button class="btn primary" id="saveScript">Save changes</button>
+    <button class="btn" id="exportBtn">Export backup</button>
+    <button class="btn" id="importBtn">Import backup</button>
+    <span class="mute" id="saveStatus"></span>
+  </div>
+  <textarea id="backupBox" class="hidden" placeholder="Paste a backup here and press Import again"></textarea>
+</section>
+
+<section id="progress">
+  <div class="stats" id="stats"></div>
+  <div class="card" style="margin-top:12px">
+    <h2>Practice days (last 14)</h2>
+    <div class="daybars" id="dayBars"></div>
+    <div class="daylabels" id="dayLabels"></div>
+  </div>
+  <div class="card">
+    <h2>Run log</h2>
+    <table id="runTable"></table>
+  </div>
+</section>
+
+</main>
+
+<script>
+const ORAL = new Date(2026, 11, 11);
+const KEY = "radmir_french_oral_v1";
+const PART_TARGETS = [20, 60, 75, 75, 45, 25];
+
+const DEFAULT = {
+  parts: [
+    { title: "1. Introduction", keywords: ["Bonjour", "entreprise française", "1947", "Annecy", "François Salomon"],
+      text: "Bonjour, je vais vous présenter une entreprise française fondée en 1947 à Annecy par François Salomon." },
+    { title: "2. L'entreprise", keywords: ["au début: fixations de ski", "ensuite: vêtements + chaussures", "siège à Annecy", "plus de cent pays", "une marque que tout le monde connaît"],
+      text: "Au début, l'entreprise fabriquait des fixations de ski. Ensuite, elle a commencé à fabriquer des vêtements et des chaussures pour les sports de montagne. Le siège se trouve toujours à Annecy. Aujourd'hui, elle vend ses produits dans plus de cent pays. C'est une marque que tout le monde connaît." },
+    { title: "3. Le produit", keywords: ["X Ultra GTX", "GORE-TEX: imperméables, légères", "confortables, solides, résistantes", "semelle: adhérence", "tissu · noir, gris, bleu", "environ 400 g", "marche, randonnée, pluie, neige", "je les recommande"],
+      text: "Je vais vous présenter les chaussures de randonnée X Ultra GTX. Grâce à la technologie GORE-TEX, elles sont imperméables et légères. De plus, elles sont confortables, solides et résistantes. La semelle a une très bonne adhérence. Elles sont fabriquées en tissu et elles existent en noir, en gris et en bleu. Elles pèsent environ quatre cents grammes. J'utilise mes Salomon pour tout : la marche, la randonnée, la pluie et la neige. Je les aime et je les recommande aux personnes qui aiment faire des activités en plein air." },
+    { title: "4. Comparaison", keywords: ["Merrell", "Hoka", "plus / moins … que", "meilleur(e)s que", "les plus …"],
+      text: "(To write on Wed 2 Dec, then paste the corrected version here.)" },
+    { title: "5. Prix et remises", keywords: ["prix en euros", "remise étudiante", "soldes / Black Friday", "conditionnel: je vous conseillerais"],
+      text: "(To write on Wed 2 Dec, then paste the corrected version here.)" },
+    { title: "6. Conclusion", keywords: ["À votre place, je les achèterais parce que…", "Merci de votre attention"],
+      text: "(To write on Wed 2 Dec, then paste the corrected version here.)" }
+  ],
+  anchors: [
+    ["Hello, I'm going to present a French company founded in 1947 in Annecy by François Salomon.", "Bonjour, je vais vous présenter une entreprise française fondée en 1947 à Annecy par François Salomon."],
+    ["At first, the company made ski bindings.", "Au début, l'entreprise fabriquait des fixations de ski."],
+    ["Then it started making clothes and shoes for mountain sports.", "Ensuite, elle a commencé à fabriquer des vêtements et des chaussures pour les sports de montagne."],
+    ["It's a brand that everyone knows.", "C'est une marque que tout le monde connaît."],
+    ["Thanks to GORE-TEX technology, they are waterproof and light.", "Grâce à la technologie GORE-TEX, elles sont imperméables et légères."],
+    ["Moreover, they are comfortable, sturdy and durable.", "De plus, elles sont confortables, solides et résistantes."],
+    ["I use my Salomons for everything: walking, hiking, rain and snow.", "J'utilise mes Salomon pour tout : la marche, la randonnée, la pluie et la neige."],
+    ["I like them and I recommend them to people who like outdoor activities.", "Je les aime et je les recommande aux personnes qui aiment faire des activités en plein air."]
+  ].map(([en, fr]) => ({ en, fr, box: 0, last: null })),
+  words: ["entreprise", "Annecy", "fixations", "vêtements", "chaussures", "imperméables", "légères", "résistantes", "semelle", "adhérence", "randonnée", "recommande", "grâce à", "technologie", "quatre cents grammes", "en plein air", "aujourd'hui", "fabriquait"],
+  qa: [
+    ["Pourquoi avez-vous choisi ce produit ?", "J'ai choisi ce produit parce que je l'utilise moi-même et parce que Salomon est une entreprise française."],
+    ["Vous l'utilisez vous-même ?", "Oui, je les utilise pour la randonnée et quand il pleut."],
+    ["Quel est le meilleur produit, à votre avis ?", "À mon avis, les Salomon sont les meilleures parce qu'elles sont légères et très confortables."],
+    ["Le prix est-il justifié ?", "Oui, je pense que le prix est justifié parce que la qualité est très bonne et qu'elles durent longtemps."]
+  ],
+  wordsDone: [],
+  runs: [],
+  days: {},
+  todo: { date: "", done: [] },
+  checks: []
+};
+
+let S;
+function load() {
+  try { S = JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { S = null; }
+  if (!S) S = JSON.parse(JSON.stringify(DEFAULT));
+  for (const k of Object.keys(DEFAULT)) if (S[k] === undefined) S[k] = JSON.parse(JSON.stringify(DEFAULT[k]));
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { console.warn("save failed", e); } }
+function todayStr(d = new Date()) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function fmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+function esc(t) { return String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function markDay(kind) { const t = todayStr(); S.days[t] = S.days[t] || { runs: 0, drills: 0 }; S.days[t][kind]++; save(); }
+
+/* ---------- speech ---------- */
+let frVoice = null;
+function pickVoice() {
+  if (!("speechSynthesis" in window)) return;
+  const vs = speechSynthesis.getVoices();
+  frVoice = vs.find(v => /fr[-_]FR/i.test(v.lang)) || vs.find(v => /^fr/i.test(v.lang)) || null;
+}
+if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text) {
+  if (!("speechSynthesis" in window)) { alert("Text-to-speech isn't available in this view."); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "fr-FR"; u.rate = 0.9;
+  if (frVoice) u.voice = frVoice;
+  speechSynthesis.speak(u);
+}
+
+/* ---------- nav ---------- */
+document.getElementById("nav").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === b.dataset.s));
+  render(b.dataset.s);
+  window.scrollTo(0, 0);
+});
+
+/* ---------- today ---------- */
+const PLAN = {
+  "2026-12-01": "Parts 1 to 3 written and corrected. Read them out loud once before bed.",
+  "2026-12-02": "Write parts 4 to 6 (comparison, price and discounts, conclusion) and send them to Claude for correction. Then paste them in Script (edit).",
+  "2026-12-03": "Learn the anchor sentences (drill until most are level 2). Two run-throughs from the cue card.",
+  "2026-12-04": "Two timed run-throughs from the cue card. Dictate one and check it.",
+  "2026-12-05": "Two timed run-throughs. Dictate one and check it. Drill the anchors that are still at 0 or 1.",
+  "2026-12-06": "Travel day: one run-through (on the train, quietly) plus the anchor drill.",
+  "2026-12-07": "Three timed run-throughs. Practise the four questions out loud.",
+  "2026-12-08": "Three timed run-throughs. Dictate one and check it.",
+  "2026-12-09": "Three timed run-throughs, target 4:30 to 5:00. Questions again.",
+  "2026-12-10": "Full rehearsal in front of someone. Then rest: no new material.",
+  "2026-12-11": "Oral day. One calm run-through in the morning. You know the structure."
+};
+const TODOS = ["One timed run-through from the cue card", "Anchor drill until no sentence is at level 0", "Pronunciation: 5 tricky words out loud", "Dictate and check one part"];
+function renderToday() {
+  const t = todayStr();
+  document.getElementById("planText").textContent = PLAN[t] || (new Date() < ORAL ? "Two timed run-throughs from the cue card and one anchor drill." : "The oral is done. Well done.");
+  if (S.todo.date !== t) { S.todo = { date: t, done: [] }; save(); }
+  const box = document.getElementById("todoList"); box.innerHTML = "";
+  TODOS.forEach((txt, i) => {
+    const l = document.createElement("label");
+    const c = document.createElement("input"); c.type = "checkbox"; c.checked = S.todo.done.includes(i);
+    c.onchange = () => { if (c.checked) S.todo.done.push(i); else S.todo.done = S.todo.done.filter(x => x !== i); save(); };
+    l.appendChild(c); l.appendChild(document.createTextNode(txt)); box.appendChild(l);
+  });
+}
+
+/* ---------- cue card ---------- */
+let showAll = false;
+function renderCue() {
+  const box = document.getElementById("cueList"); box.innerHTML = "";
+  S.parts.forEach((p, i) => {
+    const d = document.createElement("div"); d.className = "card";
+    d.innerHTML = `<div><span class="part-title">${esc(p.title)}</span><span class="target">~${fmt(PART_TARGETS[i])}</span></div>
+      <div style="margin-top:6px">${p.keywords.map(k => `<span class="kw">${esc(k)}</span>`).join("")}</div>
+      <div class="fr ${showAll ? "" : "hidden"}" style="margin-top:8px">${esc(p.text)}</div>
+      <div class="row" style="margin-top:8px"><button class="btn" data-peek>Peek</button><button class="btn" data-listen>Listen</button></div>`;
+    d.querySelector("[data-peek]").onclick = () => d.querySelector(".fr").classList.toggle("hidden");
+    d.querySelector("[data-listen]").onclick = () => speak(p.text);
+    box.appendChild(d);
+  });
+  document.getElementById("toggleAllText").textContent = showAll ? "Hide full text" : "Show full text";
+}
+document.getElementById("toggleAllText").onclick = () => { showAll = !showAll; renderCue(); };
+
+/* ---------- timer ---------- */
+let tStart = null, tElapsed = 0, tInt = null;
+const TOTAL = PART_TARGETS.reduce((a, b) => a + b, 0);
+function partAt(sec) { let acc = 0; for (let i = 0; i < PART_TARGETS.length; i++) { acc += PART_TARGETS[i]; if (sec < acc) return i; } return PART_TARGETS.length - 1; }
+function tick() {
+  const sec = tElapsed + (tStart ? (Date.now() - tStart) / 1000 : 0);
+  document.getElementById("clock").textContent = fmt(sec);
+  document.getElementById("clockBar").style.width = Math.min(100, sec / TOTAL * 100) + "%";
+  document.getElementById("clockBar").style.background = sec > 330 ? "var(--bad)" : sec > TOTAL ? "var(--warn)" : "var(--accent)";
+  if (tStart) {
+    const i = partAt(sec), p = S.parts[i];
+    document.getElementById("nowPart").textContent = sec > TOTAL ? "Over 5:00: wrap up now" : "Now: " + p.title;
+    document.getElementById("cueMini").innerHTML = sec > TOTAL ? "" : p.keywords.map(k => `<span class="kw">${esc(k)}</span>`).join("");
+  }
+  return sec;
+}
+document.getElementById("startBtn").onclick = () => {
+  if (tStart) return;
+  tStart = Date.now(); tInt = setInterval(tick, 250);
+  document.getElementById("startBtn").disabled = true; document.getElementById("stopBtn").disabled = false;
+  document.getElementById("logCard").classList.add("hidden");
+};
+document.getElementById("stopBtn").onclick = () => {
+  if (!tStart) return;
+  tElapsed += (Date.now() - tStart) / 1000; tStart = null; clearInterval(tInt); tick();
+  document.getElementById("startBtn").disabled = false; document.getElementById("stopBtn").disabled = true;
+  document.getElementById("nowPart").textContent = "Stopped";
+  const diff = tElapsed - TOTAL;
+  document.getElementById("logTime").textContent = "Time: " + fmt(tElapsed) + (Math.abs(diff) <= 30 ? " (on target)" : diff < 0 ? " (too short: add detail)" : " (too long: cut)");
+  document.getElementById("logCard").classList.remove("hidden");
+};
+function resetTimer() {
+  tStart = null; tElapsed = 0; clearInterval(tInt); tick();
+  document.getElementById("nowPart").textContent = "Ready: press Start and speak";
+  document.getElementById("cueMini").innerHTML = "";
+  document.getElementById("startBtn").disabled = false; document.getElementById("stopBtn").disabled = true;
+}
+document.getElementById("resetBtn").onclick = () => { resetTimer(); document.getElementById("logCard").classList.add("hidden"); };
+document.getElementById("saveRun").onclick = () => {
+  S.runs.push({ date: new Date().toISOString(), secs: Math.round(tElapsed), rating: +document.getElementById("rating").value, note: document.getElementById("runNote").value.trim() });
+  markDay("runs");
+  document.getElementById("runNote").value = "";
+  document.getElementById("logCard").classList.add("hidden");
+  resetTimer();
+  document.getElementById("nowPart").textContent = "Run saved. Check Progress.";
+};
+document.getElementById("discardRun").onclick = () => { document.getElementById("logCard").classList.add("hidden"); resetTimer(); };
+
+/* ---------- anchors (Leitner) ---------- */
+let cur = null, drillDone = 0;
+function nextAnchor() {
+  const order = [...S.anchors.keys()].sort((a, b) => (S.anchors[a].box - S.anchors[b].box) || ((S.anchors[a].last || 0) - (S.anchors[b].last || 0)));
+  const pool = order.filter(i => S.anchors[i].box < 3);
+  cur = pool.length ? pool[0] : order[Math.floor(Math.random() * order.length)];
+  const a = S.anchors[cur];
+  document.getElementById("flashEn").textContent = a ? a.en : "Add anchor sentences in Script (edit).";
+  document.getElementById("flashFr").textContent = a ? a.fr : "";
+  document.getElementById("flashFr").classList.add("hidden");
+  ["gotBtn", "missBtn"].forEach(id => document.getElementById(id).classList.add("hidden"));
+  document.getElementById("revealBtn").classList.remove("hidden");
+}
+function renderAnchors() {
+  const m = S.anchors.filter(a => a.box >= 3).length;
+  document.getElementById("anchorInfo").textContent = `${m} of ${S.anchors.length} mastered${m === S.anchors.length && m ? ": all mastered, now showing random review." : "."}`;
+  const t = document.getElementById("anchorTable");
+  t.innerHTML = "<tr><th>French</th><th>Level</th></tr>" + S.anchors.map(a => `<tr><td class="fr" style="font-size:14px">${esc(a.fr)}</td><td class="chips"><span class="box${a.box}">${a.box}</span></td></tr>`).join("");
+  if (cur === null || !S.anchors[cur]) nextAnchor();
+}
+document.getElementById("revealBtn").onclick = () => {
+  document.getElementById("flashFr").classList.remove("hidden");
+  document.getElementById("revealBtn").classList.add("hidden");
+  ["gotBtn", "missBtn"].forEach(id => document.getElementById(id).classList.remove("hidden"));
+};
+document.getElementById("listenBtn").onclick = () => { if (S.anchors[cur]) speak(S.anchors[cur].fr); };
+function grade(ok) {
+  const a = S.anchors[cur]; if (!a) return;
+  a.box = ok ? Math.min(3, a.box + 1) : 0; a.last = Date.now();
+  drillDone++;
+  if (drillDone === S.anchors.length) markDay("drills");
+  save(); nextAnchor(); renderAnchors();
+}
+document.getElementById("gotBtn").onclick = () => grade(true);
+document.getElementById("missBtn").onclick = () => grade(false);
+
+/* ---------- check my French ---------- */
+const CHECK_PROMPT = "You are a strict French teacher at KU Leuven grading a student's oral product presentation (French 3, A2-B1 level, topic: a company, its product, a comparison with competitors, price and discounts). The student's French text follows. Grade it like the real exam: every accent, cedilla, agreement (gender and number), article, elision and verb form is an error, and unclear words count as wrong. Answer in English with exactly these parts: 1) CORRECTED TEXT: the full corrected French. 2) ERRORS: a numbered list, each as 'wrong -> right: short rule'. 3) GRAMMAR SHOWN: which course structures appear correctly (passé composé, imparfait, relative pronouns, object pronouns, comparatives, conditional). 4) MISSING: which of those structures are missing and one example sentence to add. 5) ESTIMATE: grammar score out of 20 with one sentence why. Keep it concise.";
+document.getElementById("checkBtn").onclick = async () => {
+  const txt = document.getElementById("checkInput").value.trim();
+  const st = document.getElementById("checkStatus");
+  if (!txt) { st.textContent = "Paste or type some French first."; return; }
+  if (!window.cowork || !window.cowork.askClaude) { st.textContent = "Checking only works inside Claude. Paste the text in your Claude chat instead."; return; }
+  st.textContent = "Checking…"; document.getElementById("checkBtn").disabled = true;
+  try {
+    const r = await window.cowork.askClaude(CHECK_PROMPT, [txt]);
+    if (r.isError) throw new Error(r.text || "error");
+    document.getElementById("checkOut").textContent = r.text;
+    document.getElementById("checkCard").classList.remove("hidden");
+    S.checks.unshift({ date: new Date().toISOString(), input: txt, output: r.text });
+    S.checks = S.checks.slice(0, 20); save();
+    st.textContent = "Done. Fix these errors and say the part again."; renderChecks();
+  } catch (e) {
+    console.error(e); st.textContent = "Check failed. Try again, or paste the text in your Claude chat.";
+  } finally { document.getElementById("checkBtn").disabled = false; }
+};
+function renderChecks() {
+  const h = document.getElementById("checkHistory");
+  if (!S.checks.length) { h.textContent = "None yet."; return; }
+  h.innerHTML = S.checks.map((c, i) => `<details style="margin-bottom:6px"><summary>${new Date(c.date).toLocaleString()} · ${esc(c.input.slice(0, 60))}…</summary><div class="check-out" style="margin-top:6px">${esc(c.output)}</div></details>`).join("");
+}
+let rec = null;
+document.getElementById("dictateBtn").onclick = () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const st = document.getElementById("dictateStatus");
+  if (!SR) { st.textContent = "Not available here: use your phone's French dictation and paste the text."; return; }
+  if (rec) { rec.stop(); return; }
+  try {
+    rec = new SR(); rec.lang = "fr-FR"; rec.continuous = true; rec.interimResults = false;
+    rec.onresult = e => { let t = ""; for (let i = e.resultIndex; i < e.results.length; i++) t += e.results[i][0].transcript + " "; document.getElementById("checkInput").value += t; };
+    rec.onerror = e => { st.textContent = "Mic blocked here (" + e.error + "): use phone dictation and paste."; rec = null; };
+    rec.onend = () => { if (rec) st.textContent = "Stopped."; rec = null; document.getElementById("dictateBtn").textContent = "Dictate here (if your browser allows the mic)"; };
+    rec.start(); st.textContent = "Listening… speak French. Press again to stop.";
+    document.getElementById("dictateBtn").textContent = "Stop dictation";
+  } catch (e) { st.textContent = "Mic not available here: use phone dictation and paste."; rec = null; }
+};
+
+/* ---------- words ---------- */
+function renderWords() {
+  const box = document.getElementById("wordList"); box.innerHTML = "";
+  S.words.forEach(w => {
+    const done = S.wordsDone.includes(w);
+    const d = document.createElement("div"); d.className = "card row"; d.style.justifyContent = "space-between";
+    d.innerHTML = `<span class="fr" style="${done ? "color:var(--good)" : ""}">${esc(w)}${done ? "  ✓" : ""}</span><span class="row"><button class="btn" data-l>Listen</button><button class="btn" data-d>${done ? "Undo" : "Easy now"}</button></span>`;
+    d.querySelector("[data-l]").onclick = () => speak(w);
+    d.querySelector("[data-d]").onclick = () => { S.wordsDone = done ? S.wordsDone.filter(x => x !== w) : [...S.wordsDone, w]; save(); renderWords(); };
+    box.appendChild(d);
+  });
+}
+
+/* ---------- Q&A ---------- */
+let curQ = null;
+document.getElementById("randQ").onclick = () => {
+  if (!S.qa.length) return;
+  let i; do { i = Math.floor(Math.random() * S.qa.length); } while (S.qa.length > 1 && i === curQ);
+  curQ = i;
+  document.getElementById("qText").textContent = S.qa[i][0];
+  document.getElementById("aText").textContent = S.qa[i][1];
+  document.getElementById("aText").classList.add("hidden");
+  ["revealA", "listenA"].forEach(id => document.getElementById(id).classList.remove("hidden"));
+  speak(S.qa[i][0]);
+};
+document.getElementById("revealA").onclick = () => document.getElementById("aText").classList.remove("hidden");
+document.getElementById("listenA").onclick = () => { if (curQ !== null) speak(S.qa[curQ][1]); };
+
+/* ---------- script edit ---------- */
+function renderScript() {
+  const box = document.getElementById("scriptEdit"); box.innerHTML = "";
+  S.parts.forEach((p, i) => {
+    const d = document.createElement("div"); d.className = "card";
+    d.innerHTML = `<div class="part-title">${esc(p.title)}</div>
+      <div class="mute" style="margin-top:6px">Keywords</div><input type="text" data-k="${i}" value="${esc(p.keywords.join(", "))}">
+      <div class="mute" style="margin-top:6px">Full text</div><textarea data-t="${i}">${esc(p.text)}</textarea>`;
+    box.appendChild(d);
+  });
+  document.getElementById("anchorEdit").value = S.anchors.map(a => a.en + " | " + a.fr).join("\n");
+  document.getElementById("qaEdit").value = S.qa.map(q => q[0] + " | " + q[1]).join("\n");
+  document.getElementById("wordsEdit").value = S.words.join(", ");
+}
+document.getElementById("saveScript").onclick = () => {
+  document.querySelectorAll("[data-k]").forEach(el => { S.parts[+el.dataset.k].keywords = el.value.split(",").map(x => x.trim()).filter(Boolean); });
+  document.querySelectorAll("[data-t]").forEach(el => { S.parts[+el.dataset.t].text = el.value.trim(); });
+  const old = {}; S.anchors.forEach(a => old[a.fr] = a);
+  S.anchors = document.getElementById("anchorEdit").value.split("\n").map(l => l.split("|")).filter(x => x.length >= 2 && x[1].trim())
+    .map(([en, ...fr]) => { const f = fr.join("|").trim(); return old[f] ? { ...old[f], en: en.trim() } : { en: en.trim(), fr: f, box: 0, last: null }; });
+  S.qa = document.getElementById("qaEdit").value.split("\n").map(l => l.split("|")).filter(x => x.length >= 2).map(([q, ...a]) => [q.trim(), a.join("|").trim()]);
+  S.words = document.getElementById("wordsEdit").value.split(",").map(x => x.trim()).filter(Boolean);
+  save(); cur = null;
+  document.getElementById("saveStatus").textContent = "Saved.";
+  setTimeout(() => document.getElementById("saveStatus").textContent = "", 2000);
+};
+document.getElementById("exportBtn").onclick = () => {
+  const b = document.getElementById("backupBox"); b.classList.remove("hidden"); b.value = JSON.stringify(S); b.select();
+  document.getElementById("saveStatus").textContent = "Backup text selected: copy it somewhere safe.";
+};
+document.getElementById("importBtn").onclick = () => {
+  const b = document.getElementById("backupBox");
+  if (b.classList.contains("hidden") || !b.value.trim()) { b.classList.remove("hidden"); b.value = ""; document.getElementById("saveStatus").textContent = "Paste a backup in the box, then press Import again."; return; }
+  try { const d = JSON.parse(b.value); if (!d.parts) throw 0; S = d; load2(); save(); renderScript(); document.getElementById("saveStatus").textContent = "Imported."; }
+  catch (e) { document.getElementById("saveStatus").textContent = "That isn't a valid backup."; }
+};
+function load2() { for (const k of Object.keys(DEFAULT)) if (S[k] === undefined) S[k] = JSON.parse(JSON.stringify(DEFAULT[k])); }
+
+/* ---------- progress ---------- */
+function streak() {
+  let n = 0; const d = new Date();
+  if (!S.days[todayStr(d)]) d.setDate(d.getDate() - 1);
+  while (S.days[todayStr(d)]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function renderProgress() {
+  const runs = S.runs, last = runs[runs.length - 1];
+  const onTarget = runs.filter(r => Math.abs(r.secs - TOTAL) <= 30).length;
+  const avgR = runs.length ? (runs.slice(-5).reduce((a, r) => a + r.rating, 0) / Math.min(5, runs.length)).toFixed(1) : "–";
+  const m = S.anchors.filter(a => a.box >= 3).length;
+  const items = [
+    [Math.max(0, Math.ceil((ORAL - new Date(new Date().toDateString())) / 86400000)), "days until the oral (11 Dec)"],
+    [streak(), "day streak"],
+    [runs.length, "timed runs"],
+    [onTarget, "runs within 4:30 to 5:30"],
+    [avgR, "avg rating (last 5 runs)"],
+    [m + "/" + S.anchors.length, "anchors mastered"],
+    [S.wordsDone.length + "/" + S.words.length, "words marked easy"],
+    [S.checks.length, "French checks"]
+  ];
+  document.getElementById("stats").innerHTML = items.map(([n, l]) => `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+  const bars = [], labels = []; const d = new Date(); d.setDate(d.getDate() - 13);
+  for (let i = 0; i < 14; i++) {
+    const k = todayStr(d), v = S.days[k] ? S.days[k].runs + S.days[k].drills : 0;
+    bars.push(`<div class="${k === todayStr() ? "today" : ""}" style="height:${Math.min(100, v * 25)}%" title="${k}: ${v}"></div>`);
+    labels.push(`<span>${d.getDate()}</span>`); d.setDate(d.getDate() + 1);
+  }
+  document.getElementById("dayBars").innerHTML = bars.join(""); document.getElementById("dayLabels").innerHTML = labels.join("");
+  document.getElementById("runTable").innerHTML = runs.length ? "<tr><th>Date</th><th>Time</th><th>Rating</th><th>Note</th></tr>" +
+    runs.slice().reverse().map(r => `<tr><td>${new Date(r.date).toLocaleDateString()} ${new Date(r.date).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</td><td>${fmt(r.secs)}</td><td>${r.rating}/5</td><td>${esc(r.note || "")}</td></tr>`).join("")
+    : "<tr><td class='mute'>No runs yet. Do your first timed run.</td></tr>";
+}
+
+/* ---------- boot ---------- */
+function render(s) {
+  ({ today: renderToday, cue: renderCue, anchors: renderAnchors, check: renderChecks, words: renderWords, script: renderScript, progress: renderProgress, timer: () => {}, qa: () => {} })[s]();
+}
+load();
+const days = Math.ceil((ORAL - new Date(new Date().toDateString())) / 86400000);
+document.getElementById("countdown").textContent = days > 0 ? `Oral on Fri 11 Dec · ${days} day${days === 1 ? "" : "s"} left · target 13–15/20` : days === 0 ? "Oral is today. You've got this." : "Oral done.";
+renderToday();
+console.log("trainer loaded", S.parts.length, "parts,", S.anchors.length, "anchors");
+</script>
+</body>
+</html>
