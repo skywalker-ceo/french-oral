@@ -224,6 +224,11 @@ details summary { color:var(--ink); cursor:pointer; }
   <div class="card">
     <h2>Tricky words</h2>
     <div class="mute">Tap Listen, repeat out loud three times. Mark a word when it's easy.</div>
+    <div class="row" style="margin-top:12px">
+      <label for="voiceSelect" class="mute">French voice</label>
+      <select id="voiceSelect" class="btn" aria-label="French playback voice"></select>
+    </div>
+    <div class="mute" id="voiceInfo" style="margin-top:6px">Uses voices installed on this Mac. Download an enhanced French voice in macOS for more natural speech.</div>
   </div>
   <div id="wordList"></div>
 </section>
@@ -340,13 +345,47 @@ function esc(t) { return String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<":
 function markDay(kind) { const t = todayStr(); S.days[t] = S.days[t] || { runs: 0, drills: 0 }; S.days[t][kind]++; save(); }
 
 /* ---------- speech ---------- */
+const VOICE_KEY = "radmir_french_oral_voice_v1";
 let frVoice = null;
+function frenchVoices() {
+  if (!("speechSynthesis" in window)) return [];
+  return speechSynthesis.getVoices().filter(v => /^fr[-_]/i.test(v.lang) && v.localService);
+}
 function pickVoice() {
   if (!("speechSynthesis" in window)) return;
-  const vs = speechSynthesis.getVoices();
-  frVoice = vs.find(v => /fr[-_]FR/i.test(v.lang)) || vs.find(v => /^fr/i.test(v.lang)) || null;
+  const voices = frenchVoices();
+  const selectedUri = localStorage.getItem(VOICE_KEY);
+  frVoice = voices.find(v => v.voiceURI === selectedUri)
+    || voices.find(v => /fr[-_]FR/i.test(v.lang))
+    || voices.find(v => v.default)
+    || voices[0]
+    || null;
+  const select = document.getElementById("voiceSelect");
+  if (select) {
+    select.replaceChildren();
+    if (!voices.length) {
+      select.add(new Option("No on-device French voices found", ""));
+      select.disabled = true;
+      document.getElementById("voiceInfo").textContent = "Install a French voice in macOS, then reopen this page. Playback stays on this device.";
+      return;
+    }
+    select.disabled = false;
+    voices.forEach(v => select.add(new Option(`${v.name} (${v.lang})`, v.voiceURI)));
+    select.value = voices.some(v => v.voiceURI === selectedUri) ? selectedUri : frVoice.voiceURI;
+    if (selectedUri && !voices.some(v => v.voiceURI === selectedUri))
+      document.getElementById("voiceInfo").textContent = "Your saved voice is no longer installed. Using the default French voice on this Mac.";
+    else
+      document.getElementById("voiceInfo").textContent = "Uses on-device macOS voices only. Download an enhanced French voice in macOS for more natural speech.";
+  }
 }
 if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+document.getElementById("voiceSelect").addEventListener("change", e => {
+  frVoice = frenchVoices().find(v => v.voiceURI === e.target.value) || null;
+  if (frVoice) {
+    localStorage.setItem(VOICE_KEY, frVoice.voiceURI);
+    document.getElementById("voiceInfo").textContent = `${frVoice.name} is selected. Playback stays on this device.`;
+  }
+});
 let audioStatusTimer = null, speechRequest = 0;
 function showAudioStatus(text, error = false) {
   const status = document.getElementById("audioStatus");
@@ -361,7 +400,7 @@ function speak(text) {
   const request = ++speechRequest;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = "fr-FR"; u.rate = 0.9;
+  u.lang = "fr-FR"; u.rate = 0.88;
   pickVoice();
   if (frVoice) u.voice = frVoice;
   u.onstart = () => { if (request === speechRequest) showAudioStatus("Playing French audio…"); };
