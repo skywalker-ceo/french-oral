@@ -5,54 +5,95 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>French 3 Oral Trainer</title>
 <style>
-:root { color-scheme: light; --bg:#f6f7fb; --card:#fff; --ink:#1d2433; --mute:#667085; --line:#e4e7ec; --accent:#2f5bea; --good:#12805c; --warn:#b54708; --bad:#c01048; }
+:root {
+  color-scheme: dark;
+  --bg:#090a0b;
+  --card:#111315;
+  --card-raised:#171a1c;
+  --ink:#f2f3ee;
+  --mute:#90958f;
+  --line:#292d2e;
+  --accent:#d4ff58;
+  --accent-ink:#11150a;
+  --good:#a7e7b5;
+  --warn:#ffc56b;
+  --bad:#ff8290;
+  --radius:16px;
+}
 * { box-sizing: border-box; }
-body { margin:0; font-family: -apple-system, "Segoe UI", Arial, sans-serif; background:var(--bg); color:var(--ink); font-size:15px; }
-header { background:var(--card); border-bottom:1px solid var(--line); padding:12px 16px; position:sticky; top:0; z-index:5; }
-header h1 { font-size:17px; margin:0 0 2px; }
-header .sub { color:var(--mute); font-size:13px; }
-nav { display:flex; gap:6px; overflow-x:auto; padding:10px 16px; background:var(--card); border-bottom:1px solid var(--line); position:sticky; top:58px; z-index:4; }
-nav button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 12px; font-size:13px; cursor:pointer; white-space:nowrap; color:var(--ink); }
-nav button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
-main { padding:16px; max-width:860px; margin:0 auto; }
+body { margin:0; font-family:Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:radial-gradient(ellipse at 50% -24%, #22271a 0, transparent 48%), var(--bg); color:var(--ink); font-size:15px; line-height:1.55; }
+header { background:rgba(9,10,11,.88); border-bottom:1px solid var(--line); padding:20px max(20px, calc((100vw - 1000px) / 2)); position:sticky; top:0; z-index:5; backdrop-filter:blur(18px); }
+header h1 { font-size:19px; letter-spacing:-.045em; margin:0 0 3px; font-weight:700; }
+header h1::before { content:""; display:inline-block; width:8px; height:8px; background:var(--accent); border-radius:50%; margin:0 10px 2px 0; box-shadow:0 0 16px #d4ff5870; }
+header .sub { color:var(--mute); font-size:12px; padding-left:18px; letter-spacing:.015em; }
+nav { display:flex; gap:7px; overflow-x:auto; padding:10px max(20px, calc((100vw - 1000px) / 2)); background:rgba(9,10,11,.82); border-bottom:1px solid var(--line); position:sticky; top:72px; z-index:4; backdrop-filter:blur(18px); scrollbar-width:none; }
+nav::-webkit-scrollbar { display:none; }
+nav button { border:1px solid transparent; background:transparent; border-radius:999px; padding:7px 12px; font-size:12px; font-weight:600; letter-spacing:.01em; cursor:pointer; white-space:nowrap; color:var(--mute); transition:color .18s ease, background .18s ease, border-color .18s ease; }
+nav button:hover { color:var(--ink); background:var(--card-raised); }
+nav button.on { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+main { padding:28px 20px 56px; max-width:1000px; margin:0 auto; }
 section { display:none; }
 section.on { display:block; }
-.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:12px; }
-.card h2 { font-size:15px; margin:0 0 8px; }
+.card { background:linear-gradient(145deg, #141719, #101213 72%); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; margin-bottom:14px; box-shadow:0 10px 28px #00000014; }
+.card h2 { font-size:15px; letter-spacing:-.015em; margin:0 0 8px; }
 .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-.btn { border:1px solid var(--line); background:#fff; border-radius:8px; padding:8px 12px; font-size:14px; cursor:pointer; color:var(--ink); }
-.btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
-.btn.good { background:var(--good); border-color:var(--good); color:#fff; }
-.btn.bad { background:#fff; border-color:var(--bad); color:var(--bad); }
-.btn:disabled { opacity:.5; cursor:default; }
+.btn { border:1px solid #353a3b; background:#1b1e20; border-radius:9px; padding:8px 12px; font-size:13px; font-weight:600; cursor:pointer; color:var(--ink); transition:transform .16s ease, border-color .16s ease, background .16s ease; }
+.btn:hover:not(:disabled) { border-color:#676e69; background:#25292a; transform:translateY(-1px); }
+.btn.primary { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+.btn.primary:hover:not(:disabled) { background:#e2ff8a; border-color:#e2ff8a; }
+.btn.good { background:#223329; border-color:#3e6049; color:var(--good); }
+.btn.bad { background:#301c20; border-color:#63323b; color:var(--bad); }
+.btn:disabled { opacity:.45; cursor:default; }
 .mute { color:var(--mute); font-size:13px; }
-.kw { display:inline-block; background:#eef2ff; color:#2c3e9a; border-radius:6px; padding:3px 8px; margin:3px 4px 3px 0; font-size:14px; }
+.kw { display:inline-block; background:#24291b; color:#d5ec9a; border:1px solid #343c25; border-radius:6px; padding:3px 8px; margin:3px 4px 3px 0; font-size:13px; }
 .part-title { font-weight:600; }
-.target { color:var(--mute); font-size:12px; margin-left:6px; }
+.target { color:var(--mute); font-size:11px; margin-left:8px; font-variant-numeric:tabular-nums; }
 .fr { font-size:16px; line-height:1.5; }
 .hidden { display:none; }
-textarea, input[type=text] { width:100%; border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; font-family:inherit; color:var(--ink); background:#fff; }
+textarea, input[type=text] { width:100%; border:1px solid #34393a; border-radius:9px; padding:10px 12px; font-size:14px; font-family:inherit; color:var(--ink); background:#0c0e0f; }
+textarea:focus, input[type=text]:focus { outline:2px solid #d4ff5870; border-color:var(--accent); }
 textarea { min-height:90px; resize:vertical; }
-.big-timer { font-size:54px; font-weight:700; text-align:center; font-variant-numeric: tabular-nums; margin:6px 0; }
-.now-part { text-align:center; font-size:16px; margin-bottom:6px; }
-.bar { height:8px; background:var(--line); border-radius:99px; overflow:hidden; }
-.bar > div { height:100%; background:var(--accent); width:0; }
-.flash { font-size:18px; line-height:1.5; min-height:60px; }
+.big-timer { font-size:clamp(58px, 12vw, 82px); line-height:1.1; font-weight:700; letter-spacing:-.065em; color:var(--accent); text-align:center; font-variant-numeric:tabular-nums; margin:16px 0 20px; }
+.now-part { text-align:center; font-size:13px; color:var(--mute); margin-bottom:6px; }
+.bar { height:6px; background:#292d2e; border-radius:99px; overflow:hidden; }
+.bar > div { height:100%; background:var(--accent); width:0; transition:width .25s linear; }
+.flash { font-size:18px; line-height:1.6; min-height:60px; }
 .stats { display:grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap:10px; }
-.stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; }
+.stat { background:linear-gradient(145deg, #151819, #101213); border:1px solid var(--line); border-radius:14px; padding:16px; }
 .stat .n { font-size:24px; font-weight:700; }
-.stat .l { color:var(--mute); font-size:12px; }
+.stat .l { color:var(--mute); font-size:11px; }
 table { width:100%; border-collapse:collapse; font-size:13px; }
-th, td { text-align:left; padding:6px 4px; border-bottom:1px solid var(--line); vertical-align:top; }
+th, td { text-align:left; padding:9px 7px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--mute); font-size:10px; text-transform:uppercase; letter-spacing:.08em; }
 .chips span { display:inline-block; padding:2px 8px; border-radius:99px; font-size:12px; margin-left:6px; }
-.box0 { background:#fdecec; color:var(--bad); } .box1 { background:#fff4e5; color:var(--warn); } .box2 { background:#eef2ff; color:#2c3e9a; } .box3 { background:#e7f6ef; color:var(--good); }
-.check-out { white-space:pre-wrap; font-size:14px; line-height:1.5; background:#fafbff; border:1px solid var(--line); border-radius:8px; padding:10px; }
+.box0 { background:#301c20; color:var(--bad); } .box1 { background:#342719; color:var(--warn); } .box2 { background:#27291d; color:#d5ec9a; } .box3 { background:#1d3024; color:var(--good); }
+.check-out { white-space:pre-wrap; font-size:14px; line-height:1.6; background:#0c0e0f; border:1px solid var(--line); border-radius:9px; padding:12px; }
 .todo label { display:flex; gap:8px; align-items:flex-start; padding:6px 0; }
 .daybars { display:flex; gap:4px; align-items:flex-end; height:80px; margin-top:8px; }
-.daybars div { flex:1; background:#c7d2fe; border-radius:4px 4px 0 0; min-height:2px; position:relative; }
+.daybars div { flex:1; background:#46502c; border-radius:4px 4px 0 0; min-height:2px; position:relative; }
 .daybars div.today { background:var(--accent); }
 .daylabels { display:flex; gap:4px; font-size:10px; color:var(--mute); }
 .daylabels span { flex:1; text-align:center; }
+.audio-status { position:fixed; z-index:10; bottom:18px; left:50%; transform:translate(-50%, 8px); max-width:calc(100vw - 24px); padding:9px 14px; border:1px solid #3b442a; border-radius:999px; background:#171a15; color:var(--ink); font-size:12px; opacity:0; pointer-events:none; transition:opacity .18s ease, transform .18s ease; }
+.audio-status.show { opacity:1; transform:translate(-50%, 0); }
+.audio-status.error { border-color:#63323b; background:#301c20; color:var(--bad); }
+#today .card:first-child { border-color:#3b442a; background:radial-gradient(ellipse at 100% 0, #343d2060, transparent 46%), linear-gradient(145deg, #171a15, #111315 70%); padding:22px; }
+#today .card:first-child h2 { color:var(--accent); }
+#cueList .card { padding:18px 20px; }
+#timer > .card:first-child { padding:24px; }
+details summary { color:var(--ink); cursor:pointer; }
+::selection { color:var(--accent-ink); background:var(--accent); }
+@media (max-width:640px) {
+  header { padding:15px 16px; }
+  header h1 { font-size:17px; }
+  nav { top:64px; padding:8px 12px; }
+  nav button { padding:7px 10px; }
+  main { padding:18px 12px 40px; }
+  .card { padding:15px; border-radius:13px; }
+  .stats { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .stat { padding:13px; }
+  .stat .n { font-size:21px; }
+}
 </style>
 </head>
 <body>
@@ -162,9 +203,10 @@ th, td { text-align:left; padding:6px 4px; border-bottom:1px solid var(--line); 
     <h2>Check my French</h2>
     <div class="mute">Paste what you said (phone dictation in French works well) or type a part. You get strict exam-style corrections: every accent, agreement and article counts.</div>
     <div class="row" style="margin:8px 0">
-      <button class="btn" id="dictateBtn">Dictate here (if your browser allows the mic)</button>
-      <span class="mute" id="dictateStatus"></span>
+      <button class="btn" id="dictateBtn" type="button">Start dictation</button>
+      <span class="mute" id="dictateStatus" role="status" aria-live="polite"></span>
     </div>
+    <div class="mute">Uses your Mac's selected microphone and your browser's French speech recognition. Your browser may process speech online.</div>
     <textarea id="checkInput" placeholder="Collez votre texte ici…"></textarea>
     <div class="row" style="margin-top:8px"><button class="btn primary" id="checkBtn">Check</button><span class="mute" id="checkStatus"></span></div>
   </div>
@@ -239,6 +281,7 @@ th, td { text-align:left; padding:6px 4px; border-bottom:1px solid var(--line); 
 </section>
 
 </main>
+<div id="audioStatus" class="audio-status" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <script>
 const ORAL = new Date(2026, 11, 11);
@@ -304,12 +347,29 @@ function pickVoice() {
   frVoice = vs.find(v => /fr[-_]FR/i.test(v.lang)) || vs.find(v => /^fr/i.test(v.lang)) || null;
 }
 if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+let audioStatusTimer = null, speechRequest = 0;
+function showAudioStatus(text, error = false) {
+  const status = document.getElementById("audioStatus");
+  status.textContent = text;
+  status.classList.toggle("error", error);
+  status.classList.add("show");
+  clearTimeout(audioStatusTimer);
+  if (!error) audioStatusTimer = setTimeout(() => status.classList.remove("show"), 1800);
+}
 function speak(text) {
-  if (!("speechSynthesis" in window)) { alert("Text-to-speech isn't available in this view."); return; }
+  if (!("speechSynthesis" in window)) { showAudioStatus("French audio playback isn't supported in this browser.", true); return; }
+  const request = ++speechRequest;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "fr-FR"; u.rate = 0.9;
+  pickVoice();
   if (frVoice) u.voice = frVoice;
+  u.onstart = () => { if (request === speechRequest) showAudioStatus("Playing French audio…"); };
+  u.onend = () => { if (request === speechRequest) showAudioStatus("Playback complete."); };
+  u.onerror = e => {
+    if (request === speechRequest && e.error !== "canceled" && e.error !== "interrupted")
+      showAudioStatus("Audio playback failed. Check your Mac's output volume and audio device.", true);
+  };
   speechSynthesis.speak(u);
 }
 
@@ -477,20 +537,68 @@ function renderChecks() {
   if (!S.checks.length) { h.textContent = "None yet."; return; }
   h.innerHTML = S.checks.map((c, i) => `<details style="margin-bottom:6px"><summary>${new Date(c.date).toLocaleString()} · ${esc(c.input.slice(0, 60))}…</summary><div class="check-out" style="margin-top:6px">${esc(c.output)}</div></details>`).join("");
 }
-let rec = null;
-document.getElementById("dictateBtn").onclick = () => {
+let rec = null, recFailed = false, stopRequested = false;
+const dictateBtn = document.getElementById("dictateBtn");
+const dictateStatus = document.getElementById("dictateStatus");
+dictateBtn.onclick = () => {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const st = document.getElementById("dictateStatus");
-  if (!SR) { st.textContent = "Not available here: use your phone's French dictation and paste the text."; return; }
-  if (rec) { rec.stop(); return; }
+  if (!SR) { dictateStatus.textContent = "French speech recognition isn't supported here. Use your device's dictation and paste the text."; return; }
+  if (rec) {
+    stopRequested = true;
+    dictateStatus.textContent = "Stopping dictation…";
+    try { rec.stop(); }
+    catch (e) { dictateStatus.textContent = "Couldn't stop dictation. Close and reopen this page."; }
+    return;
+  }
   try {
-    rec = new SR(); rec.lang = "fr-FR"; rec.continuous = true; rec.interimResults = false;
-    rec.onresult = e => { let t = ""; for (let i = e.resultIndex; i < e.results.length; i++) t += e.results[i][0].transcript + " "; document.getElementById("checkInput").value += t; };
-    rec.onerror = e => { st.textContent = "Mic blocked here (" + e.error + "): use phone dictation and paste."; rec = null; };
-    rec.onend = () => { if (rec) st.textContent = "Stopped."; rec = null; document.getElementById("dictateBtn").textContent = "Dictate here (if your browser allows the mic)"; };
-    rec.start(); st.textContent = "Listening… speak French. Press again to stop.";
-    document.getElementById("dictateBtn").textContent = "Stop dictation";
-  } catch (e) { st.textContent = "Mic not available here: use phone dictation and paste."; rec = null; }
+    const activeRec = new SR();
+    activeRec.lang = "fr-FR";
+    activeRec.continuous = true;
+    activeRec.interimResults = false;
+    activeRec.maxAlternatives = 1;
+    rec = activeRec;
+    recFailed = false;
+    stopRequested = false;
+    activeRec.onresult = e => {
+      const transcript = Array.from(e.results).slice(e.resultIndex)
+        .filter(result => result.isFinal)
+        .map(result => result[0].transcript.trim())
+        .filter(Boolean)
+        .join(" ");
+      if (transcript) {
+        const input = document.getElementById("checkInput");
+        input.value += (input.value && !/\s$/.test(input.value) ? " " : "") + transcript;
+      }
+    };
+    activeRec.onerror = e => {
+      recFailed = true;
+      const messages = {
+        "not-allowed": "Microphone access was denied. Allow it in your browser's site settings, then try again.",
+        "service-not-allowed": "Speech recognition is blocked by this browser.",
+        "audio-capture": "No microphone is available. Check your Mac's selected input device.",
+        "network": "This browser needs an internet connection for speech recognition.",
+        "no-speech": "No speech detected. Try again and speak closer to the microphone.",
+        "aborted": "Dictation was interrupted."
+      };
+      dictateStatus.textContent = messages[e.error] || `Dictation failed (${e.error}). Check microphone permission and try again.`;
+    };
+    activeRec.onend = () => {
+      if (rec !== activeRec) return;
+      rec = null;
+      dictateBtn.textContent = "Start dictation";
+      if (stopRequested) dictateStatus.textContent = "Dictation stopped.";
+      else if (!recFailed) dictateStatus.textContent = "Dictation ended. Press Start dictation to try again.";
+      stopRequested = false;
+    };
+    activeRec.start();
+    dictateStatus.textContent = "Listening through your Mac's selected microphone… speak French.";
+    dictateBtn.textContent = "Stop dictation";
+  } catch (e) {
+    rec = null;
+    dictateBtn.textContent = "Start dictation";
+    dictateStatus.textContent = "Couldn't start dictation. Check your browser's microphone permission and try again.";
+    console.error("Dictation failed to start", e);
+  }
 };
 
 /* ---------- words ---------- */
