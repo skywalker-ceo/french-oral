@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>French 3 — Trainer écrit (examen 8 janvier)</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--card2:#1f232c;--line:#2b303b;--txt:#e9ecf1;--mut:#9aa3b2;--acc:#ff7a45;--ok:#3ccf91;--bad:#ff5d6c;--warn:#f5c04f;--blue:#6aa8ff}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);padding-bottom:70px}
+header{position:sticky;top:0;z-index:5;background:#0f1115ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 16px}
+header h1{font-size:17px;margin:0 0 8px}
+header h1 small{color:var(--mut);font-weight:400}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button,.btn{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:7px 12px;font-size:14px;cursor:pointer}
+nav button.on{background:var(--acc);border-color:var(--acc);color:#111;font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#111;font-weight:600}
+.btn.small{padding:4px 9px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+main{max-width:860px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}
+.sec:hover{border-color:var(--acc)}
+.sec b{display:block}
+.sec .pts{color:var(--acc);font-weight:700;float:right}
+.sec .meta{color:var(--mut);font-size:13px}
+.bar{height:5px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+.q{font-size:19px;margin:6px 0 4px}
+.q .blank{display:inline-block;min-width:70px;border-bottom:2px solid var(--acc);margin:0 3px}
+.hint{color:var(--warn);font-weight:600}
+.ctx{color:var(--mut);font-size:14px}
+input[type=text],textarea{width:100%;background:#0c0e12;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:17px;font-family:inherit}
+textarea{min-height:90px}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+.fb{margin-top:10px;padding:10px 12px;border-radius:9px;font-size:15px}
+.fb.ok{background:#11261d;border:1px solid #1f5a40}
+.fb.bad{background:#2a1418;border:1px solid #6b2630}
+.fb.part{background:#2a2412;border:1px solid #6b5a20}
+.fb .ans{font-weight:700}
+.note{color:var(--mut);font-size:14px;margin-top:4px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:13px;background:var(--card2);border:1px solid var(--line);color:var(--mut)}
+.score{font-size:28px;font-weight:800;color:var(--acc)}
+.mcq label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:9px;margin:6px 0;cursor:pointer}
+.mcq label.ok{border-color:var(--ok);background:#11261d}
+.mcq label.bad{border-color:var(--bad);background:#2a1418}
+.mockitem{border-top:1px dashed var(--line);padding:12px 0}
+.mockitem:first-of-type{border-top:0}
+.pts-tag{float:right;color:var(--mut);font-size:13px}
+.accbar{position:fixed;left:0;right:0;bottom:0;background:#14171dee;border-top:1px solid var(--line);padding:7px;display:flex;gap:5px;justify-content:center;flex-wrap:wrap;z-index:10}
+.accbar button{min-width:34px;padding:6px 8px;font-size:16px;background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:7px;cursor:pointer}
+.rules h3{color:var(--acc);margin:18px 0 6px;font-size:16px}
+.rules table{border-collapse:collapse;width:100%;font-size:14px}
+.rules td,.rules th{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+.rules th{background:var(--card2)}
+.muted{color:var(--mut)}
+.timer{font-variant-numeric:tabular-nums;color:var(--warn);font-weight:700}
+.selfscore button{margin-right:4px}
+.selfscore button.on{background:var(--blue);border-color:var(--blue);color:#111}
+.diff{font-family:ui-monospace,Menlo,monospace}
+.err-list li{margin:6px 0}
+pre.mail{white-space:pre-wrap;background:#0c0e12;border:1px solid var(--line);border-radius:9px;padding:10px;font-family:inherit;font-size:15px}
+</style>
+</head>
+<body>
+<header>
+  <h1>French 3 · Trainer écrit <small>— examen 8 janvier · /100 = 14/20 du cours</small></h1>
+  <nav id="nav">
+    <button data-v="home" class="on">Entraînement</button>
+    <button data-v="mock">Examen blanc</button>
+    <button data-v="vocab">Vocabulaire EN→FR</button>
+    <button data-v="errors">Mes erreurs <span id="errcount"></span></button>
+    <button data-v="rules">Règles</button>
+  </nav>
+</header>
+<main id="app"></main>
+<div class="accbar" id="accbar"></div>
+
+<script>
+// French 3 written trainer — item bank. Format of fill items: [sentence with ___, hint, "answer|alternative", rule note]
+const DATA = {
+
+// EX 1 — Conjuguez au temps demandé (/15 → 20 items)
+conj: [
+ // Indicatif présent
+ ["Ils ne ___ pas beaucoup d'eau au bureau.","(boire) I.P.","boivent","boire : je bois, nous buvons, ils boivent"],
+ ["Elles ne ___ pas parler espagnol.","(savoir) I.P.","savent","savoir : je sais, nous savons, ils savent"],
+ ["Quand ___-t-il nous rembourser ?","(aller) I.P.","va","aller : il va → va-t-il (-t- entre deux voyelles)"],
+ ["En ce moment, j'___ une lettre de rappel à M. Thiroux.","(écrire) I.P.","écris","écrire : j'écris, nous écrivons"],
+ ["Nous ___ le contrat cet après-midi.","(conclure) I.P.","concluons","conclure : je conclus, nous concluons, ils concluent"],
+ ["Nous ___ beaucoup de commandes en décembre.","(recevoir) I.P.","recevons","recevoir : je reçois, nous recevons, ils reçoivent"],
+ ["Vous ___ payer la facture avant vendredi.","(devoir) I.P.","devez","devoir : je dois, vous devez, ils doivent"],
+ ["Les clients ___ souvent le train.","(prendre) I.P.","prennent","prendre : ils prennent (deux n)"],
+ ["Je ___ les documents sur ton bureau.","(mettre) I.P.","mets","mettre : je mets, il met"],
+ ["Ils ___ de Belgique.","(venir) I.P.","viennent","venir : ils viennent (deux n)"],
+ ["Vous ___ des heures supplémentaires ?","(faire) I.P.","faites","faire : vous faites (jamais « faisez »)"],
+ ["Qu'est-ce que vous ___ ?","(dire) I.P.","dites","dire : vous dites (jamais « disez »)"],
+ ["Ils ___ un rendez-vous demain.","(vouloir) I.P.","veulent","vouloir : je veux, nous voulons, ils veulent"],
+ ["J'___ le colis aujourd'hui.","(envoyer) I.P.","envoie","envoyer : j'envoie (y → i devant e muet)"],
+ ["Ils ___ leurs fournitures en ligne.","(acheter) I.P.","achètent","acheter : j'achète, nous achetons, ils achètent (accent grave)"],
+ ["J'___ le client demain matin.","(appeler) I.P.","appelle","appeler : j'appelle (deux l), nous appelons"],
+ ["Nous ___ la réunion à 9 h.","(commencer) I.P.","commençons","nous commençons : ç devant o"],
+ ["Elle ___ ses mails tous les matins.","(lire) I.P.","lit","lire : je lis, il lit, nous lisons"],
+ ["Vous ___ le problème ?","(voir) I.P.","voyez","voir : je vois, nous voyons, vous voyez"],
+ ["Il ne ___ jamais au téléphone.","(répondre) I.P.","répond","verbes en -dre : il répond (pas de t)"],
+ ["Ils ___ toujours le modèle le moins cher.","(choisir) I.P.","choisissent","choisir : nous choisissons, ils choisissent"],
+ ["Chaque employé ___ un badge.","(recevoir) I.P.","reçoit","recevoir : il reçoit (ç devant o)"],
+ // Imparfait
+ ["Qu'est-ce que vous ___ chez BAOBAB ?","(faire) Impf.","faisiez","imparfait = radical de « nous » (nous faisons) + -iez"],
+ ["Je ne ___ jamais quitter la maison !","(pouvoir) Impf.","pouvais","nous pouvons → je pouvais"],
+ ["À l'époque, on ___ les lettres avec un pigeon.","(envoyer) Impf.","envoyait","nous envoyons → on envoyait"],
+ ["Avant, nous ___ cinq dans l'équipe.","(être) Impf.","étions","être est irrégulier : j'étais, nous étions"],
+ ["Il ___ un petit magasin à Anvers.","(avoir) Impf.","avait","nous avons → il avait"],
+ ["Elle ___ à mi-temps quand elle était étudiante.","(travailler) Impf.","travaillait","nous travaillons → elle travaillait"],
+ ["Le cours ___ toujours à 8 h 30.","(commencer) Impf.","commençait","ç devant a : il commençait"],
+ ["Nous ___ toujours ensemble à la cafétéria.","(manger) Impf.","mangions","nous mangions (pas de e devant i)"],
+ ["Vous ___ le bus tous les jours ?","(prendre) Impf.","preniez","nous prenons → vous preniez"],
+ ["Ils ___ tard le vendredi.","(finir) Impf.","finissaient","nous finissons → ils finissaient"],
+ // Futur simple
+ ["Tous les collaborateurs ___ une prime.","(recevoir) F.S.","recevront","futur de recevoir : je recevrai, ils recevront"],
+ ["Elles ___ certainement faim !","(avoir) F.S.","auront","avoir → j'aurai, elles auront"],
+ ["Ce message pour confirmer que nous ___ au Salon.","(venir) F.S.","viendrons","venir → je viendrai, nous viendrons"],
+ ["Le directeur ___ absent demain.","(être) F.S.","sera","être → je serai, il sera"],
+ ["Nous vous ___ une remise.","(faire) F.S.","ferons","faire → je ferai, nous ferons"],
+ ["J'___ à Paris la semaine prochaine.","(aller) F.S.","irai","aller → j'irai"],
+ ["Vous ___ payer en trois fois.","(pouvoir) F.S.","pourrez","pouvoir → je pourrai (deux r)"],
+ ["Je vous ___ la facture demain.","(envoyer) F.S.","enverrai","envoyer → j'enverrai (irrégulier)"],
+ ["Tu ___ signer le contrat.","(devoir) F.S.","devras","devoir → je devrai"],
+ ["Nous ___ le résultat lundi.","(savoir) F.S.","saurons","savoir → je saurai"],
+ ["Je vous ___ demain.","(appeler) F.S.","appellerai","appeler → j'appellerai (deux l)"],
+ ["Ils ___ un nouvel ordinateur.","(acheter) F.S.","achèteront","acheter → j'achèterai (accent grave)"],
+ ["Elle ___ la facture la semaine prochaine.","(payer) F.S.","paiera|payera","payer → je paierai / je payerai (les deux)"],
+ // Passé composé
+ ["Ma copine ___ une décision.","(prendre) P.C.","a pris","prendre → pris"],
+ ["Elle ___ à sa nouvelle responsable.","(se présenter) P.C.","s'est présentée","verbe pronominal → être + accord avec le sujet (elle → -e)"],
+ ["On ___ du train.","(descendre) P.C.","est descendus|est descendu","descendre (sans COD) → être ; avec « on » = nous, accord facultatif"],
+ ["Elles ___ à la réunion.","(aller) P.C.","sont allées","aller → être, accord : elles → -es"],
+ ["Le directeur ___ en voyage d'affaires.","(partir) P.C.","est parti","partir → être"],
+ ["Elle ___ à Bruxelles.","(naître) P.C.","est née","naître → être, participe né(e)"],
+ ["Où est-ce que tu ___ la facture ?","(mettre) P.C.","as mis","mettre → mis"],
+ ["Il ___ une lettre de relance.","(écrire) P.C.","a écrit","écrire → écrit"],
+ ["Nous ___ votre commande.","(recevoir) P.C.","avons reçu","recevoir → reçu (ç)"],
+ ["Ils ___ grève toute la semaine.","(faire) P.C.","ont fait","faire → fait"],
+ ["Elle ___ du dossier.","(s'occuper) P.C.","s'est occupée","pronominal → être + accord"],
+ ["J'___ partir plus tôt.","(devoir) P.C.","ai dû","devoir → dû (accent circonflexe)"],
+ ["Les clients ___ hier.","(venir) P.C.","sont venus","venir → être, accord pluriel"],
+ ["Ils ___ un nouveau magasin.","(ouvrir) P.C.","ont ouvert","ouvrir → ouvert"],
+ ["Elle ___ de numéro.","(se tromper) P.C.","s'est trompée","pronominal → être + accord"],
+ ["Il ___ la semaine dernière.","(démissionner) P.C.","a démissionné","démissionner → avoir"],
+ // Impératif
+ ["Ne ___ pas nerveux, Monsieur !","(être) Impér.","soyez","être : sois, soyons, soyez"],
+ ["___ à l'office de Tourisme.","(se rendre) Impér.","rendez-vous|rends-toi|rendons-nous","impératif affirmatif : pronom après le verbe avec trait d'union (Rendez-vous)"],
+ ["___ confiance en vous !","(avoir) Impér.","ayez","avoir : aie, ayons, ayez"],
+ ["___ l'ascenseur jusqu'au troisième étage. (vous)","(prendre) Impér.","prenez","impératif vous = présent sans « vous »"],
+ ["___ à droite au carrefour. (tu)","(tourner) Impér.","tourne","verbes en -er : pas de s à la 2e personne (tourne)"],
+ ["___ tout droit. (tu)","(aller) Impér.","va","aller : va (sans s)"],
+ ["___ attention aux marches ! (vous)","(faire) Impér.","faites","faire : fais, faisons, faites"],
+ ["___ que la réunion est annulée. (vous)","(savoir) Impér.","sachez","savoir : sache, sachons, sachez"],
+ ["___, je vous en prie. (vous)","(s'asseoir) Impér.","asseyez-vous","s'asseoir : assieds-toi, asseyez-vous"],
+ ["___-moi le fichier. (tu)","(envoyer) Impér.","envoie","envoyer : envoie (sans s)"],
+ ["___, le train part ! (tu)","(se dépêcher) Impér.","dépêche-toi","pronominal affirmatif : dépêche-toi"],
+ // Conditionnel présent
+ ["Tu ___ bien m'aider une minute ?","(vouloir) C.P.","voudrais","conditionnel = radical du futur + terminaisons de l'imparfait : je voudrais"],
+ ["Quelle option ___-vous ?","(choisir) C.P.","choisiriez","choisir → je choisirais, vous choisiriez"],
+ ["___-vous cette somme exorbitante ?","(payer) C.P.","paieriez|payeriez","payer → je paierais / je payerais"],
+ ["Tu lui ___ un coup de main ?","(donner) C.P.","donnerais","donner → je donnerais"],
+ ["___-vous me rappeler ?","(pouvoir) C.P.","pourriez","pouvoir → je pourrais (deux r)"],
+ ["J'___ commander un livre.","(aimer) C.P.","aimerais","aimer → j'aimerais"],
+ ["Vous ___ consulter un médecin.","(devoir) C.P.","devriez","devoir → je devrais"],
+ ["Est-ce que vous ___ un moment ?","(avoir) C.P.","auriez","avoir → j'aurais"],
+ ["À votre place, je ___ une pause.","(faire) C.P.","ferais","faire → je ferais"],
+ ["Nous ___ volontiers au Salon.","(aller) C.P.","irions","aller → j'irais, nous irions"],
+ ["___-vous où se trouve la salle de réunion ?","(savoir) C.P.","sauriez","savoir → je saurais"],
+ ["Ils ___ avec plaisir.","(venir) C.P.","viendraient","venir → je viendrais"],
+ ["Il ___ consommer moins de produits jetables.","(falloir) C.P.","faudrait","falloir → il faudrait"],
+ // Subjonctif présent (M6)
+ ["Il faut que vous ___ présent.","(être) Subj.","soyez","être : que je sois, que vous soyez"],
+ ["Je voudrais que tu ___ plus de patience.","(avoir) Subj.","aies","avoir : que j'aie, que tu aies"],
+ ["Il faut que tu ___ des efforts.","(faire) Subj.","fasses","faire : que je fasse"],
+ ["Il faut que nous ___ à l'aéroport.","(aller) Subj.","allions","aller : que j'aille, que nous allions"],
+ ["Je suis content que vous ___ venir.","(pouvoir) Subj.","puissiez","pouvoir : que je puisse, que vous puissiez"],
+ ["Mon patron voudrait que je ___ à la fête du personnel.","(venir) Subj.","vienne","venir : que je vienne"],
+ ["Il est nécessaire qu'il ___ le train de 8 h.","(prendre) Subj.","prenne","prendre : qu'il prenne"],
+ ["Il faut que vous ___ la réponse.","(savoir) Subj.","sachiez","savoir : que je sache, que vous sachiez"],
+ ["Il faut que nous ___ ce dossier avant midi.","(finir) Subj.","finissions","finir : que nous finissions"],
+ ["J'ai peur qu'ils ___ sans nous.","(partir) Subj.","partent","partir : qu'ils partent"],
+ ["Je regrette qu'elle ne ___ pas venir.","(vouloir) Subj.","veuille","vouloir : qu'elle veuille"],
+ ["Il faut que tu ___ une chambre.","(réserver) Subj.","réserves","verbes en -er : que tu réserves"],
+ ["Je suis triste que vous ___ si longtemps.","(attendre) Subj.","attendiez","attendre : que vous attendiez"],
+ // Plus-que-parfait, conditionnel passé, gérondif, passé récent, futur proche
+ ["Quand je suis arrivé, la réunion ___.","(commencer) P.Q.P.","avait commencé","plus-que-parfait = avoir/être à l'imparfait + participe"],
+ ["Quand j'ai téléphoné, elle ___.","(partir) P.Q.P.","était partie","partir → être : elle était partie (accord)"],
+ ["Il a dit qu'il ___ son badge.","(oublier) P.Q.P.","avait oublié","avait + participe"],
+ ["Si vous n'aviez pas étudié, qu'est-ce que vous ___ ?","(faire) Cond. passé","auriez fait","conditionnel passé = avoir/être au conditionnel + participe"],
+ ["Si tu étais arrivé à temps, tu ___ le directeur.","(voir) Cond. passé","aurais vu","si + plus-que-parfait → conditionnel passé"],
+ ["Si j'avais su, je ___ au Salon.","(aller) Cond. passé","serais allé|serais allée","aller → être : je serais allé(e)"],
+ ["J'ai appris le français en ___ des journaux.","(lire) Gérondif","lisant","gérondif = en + radical de « nous » + -ant (nous lisons → lisant)"],
+ ["On progresse en ___ des erreurs.","(faire) Gérondif","faisant","nous faisons → faisant"],
+ ["En ___ votre mot de passe, vous êtes plus en sécurité.","(changer) Gérondif","changeant","nous changeons → changeant (e gardé)"],
+ ["Elle téléphone en ___ le bus.","(prendre) Gérondif","prenant","nous prenons → prenant"],
+ ["Je ___ à un emploi près de chez moi.","(postuler) Passé récent","viens de postuler","passé récent = venir de + infinitif"],
+ ["Le colis ___ .","(arriver) Passé récent","vient d'arriver","venir de → d' devant voyelle"],
+ ["Nous ___ le contrat demain.","(signer) Futur proche","allons signer","futur proche = aller + infinitif"]
+],
+
+// EX 2 — Conjuguez au temps qui convient (/5)
+si: [
+ ["Si vous avez plus de questions, ___ à mon bureau.","(venir)","venez","si + présent → impératif possible"],
+ ["___-nous quelques échantillons gratuits, si nous commandions 200 flacons de parfum ?","(recevoir)","recevrions","si + imparfait → conditionnel présent"],
+ ["Est-ce que j'ai droit aux tickets restaurant si je ___ à mi-temps ?","(travailler)","travaille","phrase principale au présent → si + présent"],
+ ["Si vous ___, qu'est-ce que vous auriez fait ?","(ne pas étudier)","n'aviez pas étudié","conditionnel passé → si + plus-que-parfait"],
+ ["Si mes collègues ___ moins, on n'aurait pas autant de problèmes.","(bavarder)","bavardaient","conditionnel présent → si + imparfait"],
+ ["Si j'___ plus de temps, j'apprendrais l'espagnol.","(avoir)","avais","si + imparfait → conditionnel présent"],
+ ["Si tu arrives en retard, le client ___.","(partir)","partira|part","si + présent → futur (ou présent)"],
+ ["Si nous avions su, nous ___ plus tôt.","(réserver)","aurions réservé","si + plus-que-parfait → conditionnel passé"],
+ ["Si le train ___ à l'heure, nous serions déjà là.","(être)","était","si + imparfait → conditionnel présent"],
+ ["Si vous payez avant vendredi, nous vous ___ une remise.","(faire)","ferons|faisons","si + présent → futur (ou présent)"],
+ ["Si elle ___ le train de 7 h, elle serait arrivée à temps.","(prendre)","avait pris","conditionnel passé → si + plus-que-parfait"],
+ ["Si tu ___, tu viendrais avec nous ?","(pouvoir)","pouvais","si + imparfait → conditionnel présent"],
+ ["Si les prix augmentent, les clients ___ moins.","(acheter)","achèteront|achètent","si + présent → futur (ou présent)"],
+ ["Si j'étais vous, j'___ cette offre.","(accepter)","accepterais","si + imparfait → conditionnel présent"],
+ ["S'il ___ beau demain, nous déjeunerons dehors.","(faire)","fait","jamais de futur après si"],
+ ["Si vous ___, nous pouvons fixer un rendez-vous.","(vouloir)","voulez","si + présent → présent"],
+ ["Si l'entreprise avait engagé plus de personnel, elle ___ ce client.","(ne pas perdre)","n'aurait pas perdu","si + plus-que-parfait → conditionnel passé"],
+ ["Si tu ne comprends pas, ___ à ton responsable !","(demander)","demande","si + présent → impératif (tu : pas de s)"],
+ ["Si nous ___ au Lotto, nous monterions une entreprise.","(gagner)","gagnions","si + imparfait → conditionnel présent"],
+ ["Qu'est-ce que tu ___ si tu perdais ton emploi ?","(faire)","ferais","si + imparfait → conditionnel présent"]
+],
+
+// EX 3 — Subjonctif ou indicatif ? (/5) — real exam: link two columns and write the full sentence
+mood: [
+ ["Il faut que tu ___ des efforts.","(faire)","fasses","il faut que → subjonctif"],
+ ["Je vois que le train ___ en retard.","(être)","est","je vois que → indicatif (constat)"],
+ ["Ils pensent que tu ___ la réponse.","(savoir)","sais","penser que (affirmatif) → indicatif"],
+ ["Nous avons peur que vous ___ tort.","(avoir)","ayez","avoir peur que → subjonctif (sentiment)"],
+ ["Mon patron voudrait que je ___ à la fête du personnel.","(venir)","vienne","vouloir que → subjonctif (volonté)"],
+ ["Je pense que la réunion ___ utile.","(être)","est","je pense que → indicatif"],
+ ["Je ne pense pas que la réunion ___ utile.","(être)","soit","penser à la forme négative → subjonctif"],
+ ["Il est important que vous ___ à l'heure.","(arriver)","arriviez","il est important que → subjonctif"],
+ ["Je suis sûr qu'il ___ demain.","(venir)","viendra|vient","être sûr que → indicatif"],
+ ["Je suis content que tu ___ venir.","(pouvoir)","puisses","être content que → subjonctif"],
+ ["Il est clair que le client ___ raison.","(avoir)","a","il est clair que → indicatif"],
+ ["Je souhaite que nous ___ avant midi.","(finir)","finissions","souhaiter que → subjonctif"],
+ ["Elle croit que le prix ___ trop élevé.","(être)","est","croire que → indicatif"],
+ ["Il est possible qu'il ___ grève.","(faire)","fasse","il est possible que → subjonctif"],
+ ["J'espère que vous ___ bien.","(aller)","allez","espérer que → indicatif (piège !)"],
+ ["Je doute qu'ils ___ le problème.","(comprendre)","comprennent","douter que → subjonctif"],
+ ["Il faut qu'on ___ une décision.","(prendre)","prenne","il faut que → subjonctif"],
+ ["Nous savons que la livraison ___ en retard.","(être)","est","savoir que → indicatif"],
+ ["Je regrette que vous ___ si tôt.","(partir)","partiez","regretter que → subjonctif"],
+ ["Il paraît que l'entreprise ___ fermer.","(aller)","va","il paraît que → indicatif"],
+ ["Je veux que tu me ___ la vérité.","(dire)","dises","vouloir que → subjonctif"],
+ ["Je suis triste que mon collègue ___.","(démissionner)","démissionne","être triste que → subjonctif"],
+ ["Il est nécessaire que vous ___ ce formulaire.","(remplir)","remplissiez","il est nécessaire que → subjonctif"]
+],
+
+// EX 4 — Complétez logiquement (min. 7 mots) — self-check
+open: [
+ ["Si j'étais un superhéros, …","Si j'étais un superhéros, je sauverais les personnes en danger partout dans le monde.","si + imparfait → CONDITIONNEL présent"],
+ ["À votre place, …","À votre place, je demanderais une augmentation à mon patron dès demain.","à votre place → CONDITIONNEL présent"],
+ ["C'est une personne que …","C'est une personne que je respecte beaucoup parce qu'elle est honnête.","que = COD → un sujet + un verbe conjugué après"],
+ ["Si tu étais arrivé(e) à temps, …","Si tu étais arrivé à temps, tu aurais pu parler avec le directeur.","si + plus-que-parfait → CONDITIONNEL PASSÉ"],
+ ["Dans deux ans, …","Dans deux ans, je travaillerai dans une grande entreprise à Bruxelles.","futur → FUTUR SIMPLE"],
+ ["Il faut que …","Il faut que nous finissions ce projet avant la fin de la semaine.","il faut que → SUBJONCTIF"],
+ ["Si j'avais plus d'argent, …","Si j'avais plus d'argent, j'achèterais une maison avec un grand jardin.","si + imparfait → conditionnel présent"],
+ ["C'est la ville où …","C'est la ville où je suis né et où j'ai passé mon enfance.","où = lieu ou temps"],
+ ["C'est un collègue dont …","C'est un collègue dont je parle souvent parce qu'il est très drôle.","dont = de + nom (parler de)"],
+ ["En travaillant plus, …","En travaillant plus, tu pourrais obtenir une promotion cette année.","gérondif : même sujet dans les deux parties"],
+ ["Je voudrais que …","Je voudrais que tu m'envoies la facture avant demain midi.","vouloir que → subjonctif"],
+ ["Si je gagnais au Lotto, …","Si je gagnais au Lotto, je ferais le tour du monde avec ma famille.","si + imparfait → conditionnel présent"],
+ ["Hier, …","Hier, j'ai envoyé trois candidatures à des entreprises belges.","passé → passé composé"],
+ ["Quand j'étais petit(e), …","Quand j'étais petit, je voulais devenir pilote d'avion.","habitude/description au passé → imparfait"],
+ ["Je ne pense pas que …","Je ne pense pas que ce produit soit vraiment écologique pour la planète.","penser (négatif) → subjonctif"]
+],
+
+// EX 5 — qui, que, dont, où (/5)
+rel: [
+ ["J'habite dans une région ___ il y a peu de travail.","","où","où = lieu"],
+ ["Elle ne connaît pas le dossier ___ elle s'occupe.","","dont","s'occuper DE → dont"],
+ ["C'est une mesure ___ je n'ai jamais comprise.","","que","que = COD (comprendre quelque chose)"],
+ ["Voilà le livre ___ elle parle tout le temps.","","dont","parler DE → dont"],
+ ["Notre entreprise a besoin d'une personne ___ connaît les nouvelles règles fiscales.","","qui","qui = sujet du verbe (connaît)"],
+ ["C'est le fournisseur ___ nous livre chaque semaine.","","qui","qui = sujet"],
+ ["Le produit ___ vous avez commandé est en stock.","","que","que = COD (commander quelque chose)"],
+ ["L'entreprise ___ je travaille est à Bruxelles.","","où","où = lieu"],
+ ["Le jour ___ il est arrivé, il pleuvait.","","où","où = temps (le jour où)"],
+ ["C'est le projet ___ je suis le plus fier.","","dont","être fier DE → dont"],
+ ["La réunion ___ le patron a organisée n'a pas eu lieu.","","que","que = COD (et accord : organisée)"],
+ ["Voici la candidate ___ a envoyé son CV.","","qui","qui = sujet"],
+ ["C'est un emploi ___ j'ai toujours rêvé.","","dont","rêver DE → dont"],
+ ["Le magasin ___ j'achète mes vêtements est fermé.","","où","où = lieu"],
+ ["La facture ___ tu m'as envoyée est incorrecte.","","que","que = COD"],
+ ["Le client ___ a appelé ce matin est furieux.","","qui","qui = sujet"],
+ ["C'est le stagiaire ___ je t'ai parlé.","","dont","parler DE → dont"],
+ ["L'année ___ j'ai commencé à travailler, il y avait une crise.","","où","où = temps"],
+ ["Les produits ___ nous vendons sont écologiques.","","que","que = COD"],
+ ["C'est une marque ___ tout le monde connaît.","","que","que = COD"],
+ ["L'outil ___ nous avons besoin coûte cher.","","dont","avoir besoin DE → dont"],
+ ["La personne ___ s'occupe des factures est en congé.","","qui","qui = sujet"],
+ ["Le salon ___ nous allons chaque année a lieu à Paris.","","où","où = lieu"],
+ ["Les résultats ___ elle est contente sont excellents.","","dont","être content DE → dont"],
+ ["Ce sont des collègues ___ j'apprécie beaucoup.","","que","que = COD"],
+ ["La ville ___ se trouve notre siège social est Anvers.","","où","où = lieu"],
+ ["Le contrat ___ ils ont signé est un CDI.","","qu'","que → qu' devant voyelle"],
+ ["Il y a un problème ___ il faut résoudre.","","qu'","que → qu' devant voyelle"],
+ ["C'est le bureau ___ se trouve au troisième étage.","","qui","qui = sujet"],
+ ["Le collègue ___ je t'ai présenté est très sympa.","","que","que = COD (présenter quelqu'un)"]
+],
+
+// EX 6 — Faites les accords (/5)
+adj: [
+ ["Vous cherchez des montres ___ ?","(luxueux)","luxueuses","-eux → -euse(s)"],
+ ["des montres à prix ___","(raisonnable)","raisonnables|raisonnable","pluriel : +s"],
+ ["Vous êtes sur la ___ piste !","(bon)","bonne","bon → bonne"],
+ ["Nous offrons des montres ___.","(blanc)","blanches","blanc → blanche"],
+ ["des montres ___","(vert)","vertes","couleur simple : accord"],
+ ["des montres ___","(orange)","orange","orange et marron : invariables"],
+ ["les problèmes ___","(environnemental)","environnementaux","-al → -aux au masculin pluriel"],
+ ["la montre la plus ___ du monde","(exceptionnel)","exceptionnelle","-el → -elle"],
+ ["une ___ collègue","(nouveau)","nouvelle","nouveau → nouvelle"],
+ ["un ___ ordinateur","(nouveau)","nouvel","nouveau → nouvel devant voyelle"],
+ ["un ___ appartement","(beau)","bel","beau → bel devant voyelle"],
+ ["des chaussures ___","(marron)","marron","marron : invariable"],
+ ["une veste ___","(bleu foncé)","bleu foncé","couleur composée : invariable"],
+ ["une offre ___","(spécial)","spéciale","-al → -ale"],
+ ["des prix ___","(spécial)","spéciaux","-al → -aux"],
+ ["une employée très ___","(sérieux)","sérieuse","-eux → -euse"],
+ ["une réponse ___","(positif)","positive","-if → -ive"],
+ ["une boîte ___","(léger)","légère","-er → -ère"],
+ ["une ___ usine","(vieux)","vieille","vieux → vieille"],
+ ["un ___ entrepôt","(vieux)","vieil","vieux → vieil devant voyelle"],
+ ["des produits ___","(nocif)","nocifs","masculin pluriel : +s"],
+ ["une collègue ___","(discret)","discrète","-et → -ète (accent grave)"],
+ ["des idées ___","(original)","originales","féminin pluriel"],
+ ["des modèles ___","(original)","originaux","-al → -aux"],
+ ["une machine ___","(puissant)","puissante","+e"],
+ ["la ___ page","(premier)","première","-er → -ère"],
+ ["une ___ commande","(gros)","grosse","gros → grosse"],
+ ["des employées ___","(ambitieux)","ambitieuses","-eux → -euses"],
+ ["une remise ___","(exceptionnel)","exceptionnelle","-el → -elle"],
+ ["une cliente ___","(franc)","franche","franc → franche"],
+ ["des mesures ___","(national)","nationales","féminin pluriel"],
+ ["des marchés ___","(international)","internationaux","-al → -aux"],
+ ["une collègue ___","(paresseux)","paresseuse","-eux → -euse"],
+ ["des jupes ___","(rose)","roses","rose s'accorde (≠ orange, marron)"],
+ ["ma ___ amie","(cher)","chère","cher → chère"],
+ ["une table ___","(rond)","ronde","+e"],
+ ["des sacs ___","(gris)","gris","déjà en -s : invariable au masculin pluriel"],
+ ["une ___ idée","(bon)","bonne","bon → bonne"],
+ ["des collaboratrices ___","(créatif)","créatives","-if → -ives"],
+ ["une personne ___","(honnête)","honnête","finit déjà par -e : pas de changement"]
+],
+
+// EX 7 — Noms géographiques (/5)
+geo: [
+ ["Chaque été, nous allons ___.","(to Germany)","en Allemagne","pays féminin → en"],
+ ["___ est connue pour son chocolat et ses montres.","(Switzerland)","la Suisse","sujet → article (la Suisse)"],
+ ["___, on peut rencontrer des ours dans les forêts.","(in Canada)","au Canada","pays masculin → au"],
+ ["Mon père est ___ en ce moment.","(in Brussels)","à Bruxelles","ville → à"],
+ ["___ a dû faire face à une crise économique.","(Greece)","la Grèce","sujet → article"],
+ ["Elle travaille ___.","(in the United States)","aux États-Unis","pluriel → aux"],
+ ["Nous exportons ___.","(to Japan)","au Japon","masculin → au"],
+ ["Il revient ___.","(from Portugal)","du Portugal","venir de + masculin → du"],
+ ["Je reviens ___.","(from Spain)","d'Espagne","de + féminin → de/d' (sans article)"],
+ ["Ils habitent ___.","(in the Netherlands)","aux Pays-Bas","pluriel → aux"],
+ ["Notre siège social est ___.","(in Antwerp)","à Anvers","ville → à"],
+ ["Le salon a lieu ___.","(in London)","à Londres","ville → à"],
+ ["___ est un grand pays.","(Mexico, the country)","le Mexique","Mexique = masculin (exception en -e)"],
+ ["Nous allons ___.","(to Mexico, the country)","au Mexique","masculin → au"],
+ ["Elle part ___.","(to China)","en Chine","féminin → en"],
+ ["Le colis arrive ___.","(from China)","de Chine","de + féminin → de"],
+ ["Il a étudié ___.","(in Italy)","en Italie","féminin → en"],
+ ["___ a trois langues officielles.","(Belgium)","la Belgique","sujet → article"],
+ ["Nous voyageons ___.","(to Poland)","en Pologne","féminin → en"],
+ ["Ils déménagent ___.","(to the United Kingdom)","au Royaume-Uni","masculin → au"],
+ ["Je reviens ___.","(from the United States)","des États-Unis","de + pluriel → des"],
+ ["Il vit ___.","(in Morocco)","au Maroc","masculin → au"],
+ ["Elle travaille ___.","(in Iran)","en Iran","masculin commençant par une voyelle → en"],
+ ["___ est le plus grand pays du monde.","(Russia)","la Russie","sujet → article"],
+ ["On fabrique ces montres ___.","(in Switzerland)","en Suisse","féminin → en"],
+ ["Il habite ___.","(in Paris)","à Paris","ville → à"],
+ ["Nous allons ___.","(to Brazil)","au Brésil","masculin → au"],
+ ["Ils reviennent ___.","(from Germany)","d'Allemagne","de + féminin → d'"],
+ ["Elle est née ___.","(in Denmark)","au Danemark","masculin → au"],
+ ["___ sont un pays plat.","(The Netherlands)","les Pays-Bas","sujet pluriel → les"],
+ ["Le train va ___.","(to Luxembourg, the country)","au Luxembourg","pays masculin → au"],
+ ["Je pars ___.","(to India)","en Inde","féminin → en"],
+ ["___ produit beaucoup de vin.","(France)","la France","sujet → article"],
+ ["Nous livrons ___.","(to the Philippines)","aux Philippines","pluriel → aux"]
+],
+
+// EX 8 — Degrés de comparaison (/5). [data/context, prompt, model answer, must-groups]
+comp: [
+ ["Le Kid (1921) : 51 min, $250 000 · Titanic (1997) : 195 min, $200 millions","(Titanic / long, +)","Titanic est plus long que Le Kid.",[["plus long que"]]],
+ ["Le Kid (1921) · Titanic (1997, en couleurs)","(Titanic / les couleurs, +)","Titanic a plus de couleurs que Le Kid.",[["plus de couleurs que"]]],
+ ["Le Kid : $250 000 · Titanic : $200 millions","(Le Kid / le budget, −)","Le Kid a un budget moins élevé que Titanic.",[["moins (élevé|grand|important|gros)","moins de budget"],["que"]]],
+ ["Le Kid · Titanic","(aimer, =)","J'aime Le Kid autant que Titanic.",[["autant que"]]],
+ ["Le Kid (1921) · Titanic (1997)","(Titanic / ancien, −)","Titanic est moins ancien que Le Kid.",[["moins ancien que"]]],
+ ["Le Valérie : 1 490 € · le Polène : 340 €","(le Valérie / cher, +)","Le Valérie est plus cher que le Polène.",[["plus cher que"]]],
+ ["Apple Watch : 449 € · Galaxy Watch : 409 €","(la Galaxy Watch / cher, −)","La Galaxy Watch est moins chère que l'Apple Watch.",[["moins chère que"]]],
+ ["Salomon : 357 g · Merrell : 450 g","(les Salomon / léger, +)","Les Salomon sont plus légères que les Merrell.",[["plus légères que"]]],
+ ["Merrell : 160 € · Hoka : 160 €","(les Merrell / cher, =)","Les Merrell sont aussi chères que les Hoka.",[["aussi chères que"]]],
+ ["Ce produit : 9/10 · l'autre : 6/10","(ce produit / bon, +)","Ce produit est meilleur que l'autre.",[["meilleur que"]]],
+ ["Elle : 0 erreur · son collègue : 5 erreurs","(elle travaille / bien, +)","Elle travaille mieux que son collègue.",[["mieux que"]]],
+ ["Marie : 40 h/semaine · Paul : 40 h/semaine","(Marie / travailler, =)","Marie travaille autant que Paul.",[["travaille autant que"]]],
+ ["Entreprise A : 300 employés · entreprise B : 120","(l'entreprise A / employés, +)","L'entreprise A a plus d'employés que l'entreprise B.",[["plus d'employés que"]]],
+ ["Bruxelles : 1,2 million d'habitants · Paris : 2,1 millions","(Bruxelles / habitants, −)","Bruxelles a moins d'habitants que Paris.",[["moins d'habitants que"]]],
+ ["Usine A : 5 t de déchets · usine B : 5 t","(l'usine A / déchets, =)","L'usine A produit autant de déchets que l'usine B.",[["autant de déchets que"]]],
+ ["TGV : 320 km/h · les autres trains : max. 200 km/h","(le TGV / rapide, superlatif +)","Le TGV est le plus rapide de tous les trains.",[["le plus rapide"]]],
+ ["Lucie : meilleures évaluations de l'équipe","(Lucie / employée, bon, superlatif +)","Lucie est la meilleure employée de l'équipe.",[["la meilleure"]]],
+ ["Modèle X : 99 € (le prix le plus bas de la gamme)","(ce modèle / cher, superlatif −)","Ce modèle est le moins cher de la gamme.",[["le moins cher"]]],
+ ["Solution A : 2/10 · solution B : 5/10","(la solution A / mauvais, +)","La solution A est pire que la solution B.",[["pire que","plus mauvaise que"]]],
+ ["Ces chaussures : 8/10 confort · les autres : 8/10","(ces chaussures / confortable, =)","Ces chaussures sont aussi confortables que les autres.",[["aussi confortables que"]]],
+ ["Lui : 180 mots/min · moi : 120 mots/min","(il / parler vite, +)","Il parle plus vite que moi.",[["plus vite que"]]]
+],
+
+// EX 9 — Posez une question (/5). [answer given, model question, any-of patterns]
+quest: [
+ ["C'est le 0489/34 56 09.","Quel est votre numéro de téléphone ?",["quel est (votre|ton|son) numéro"]],
+ ["Elle est en réunion en ce moment.","Où est Madame Dupont ? / Est-ce que je peux parler à Madame Dupont ?",["^où","qu'est-ce qu'elle fait","que fait-elle","est-elle (là|disponible)","est-ce qu'elle est (là|disponible)","(je peux|puis-je|pourrais-je) (lui )?parler"]],
+ ["Je sais me servir d'un tableur.","Quelles sont vos compétences en informatique ?",["compétences","savez-vous","est-ce que (vous savez|tu sais)","sais-tu","que savez-vous faire"]],
+ ["Je voudrais partir vers 11 heures.","À quelle heure voudriez-vous partir ?",["à quelle heure","quand"]],
+ ["Il manque une table.","Qu'est-ce qui manque ?",["qu'est-ce qui manque","que manque-t-il","manque-t-il quelque chose","il manque quelque chose","qu'est-ce qu'il manque"]],
+ ["Je m'appelle Julie Martin.","Comment vous appelez-vous ?",["comment (vous appelez-vous|t'appelles-tu|tu t'appelles|vous vous appelez)","quel est (votre|ton) nom"]],
+ ["Notre siège social se trouve à Anvers.","Où se trouve votre siège social ?",["^où"]],
+ ["L'entreprise a été fondée en 1947.","Quand l'entreprise a-t-elle été fondée ?",["quand","en quelle année"]],
+ ["Ça coûte 49 euros.","Combien ça coûte ? / Quel est le prix ?",["combien","quel est (le|son) prix"]],
+ ["Nous avons 300 employés.","Combien d'employés avez-vous ?",["combien d'employés","combien de (personnes|collaborateurs)"]],
+ ["Je préfère le modèle noir.","Quel modèle préférez-vous ?",["quel modèle","lequel","quelle couleur"]],
+ ["Parce que le train était en retard.","Pourquoi êtes-vous en retard ?",["^pourquoi"]],
+ ["Je travaille dans le secteur bancaire.","Dans quel secteur travaillez-vous ?",["quel secteur","où travaillez-vous","où est-ce que vous travaillez","que faites-vous","qu'est-ce que vous faites"]],
+ ["Je parle français, anglais et russe.","Quelles langues parlez-vous ?",["quelles langues","combien de langues"]],
+ ["Le train part du quai 7.","De quel quai part le train ?",["quel quai","d'où part"]],
+ ["Je viens de Bruxelles.","D'où venez-vous ?",["d'où"]],
+ ["Je vais au bureau en tram.","Comment allez-vous au bureau ?",["^comment"]],
+ ["Je cherche la salle de réunion.","Qu'est-ce que vous cherchez ?",["qu'est-ce que (vous cherchez|tu cherches)","que cherchez-vous","(je peux|puis-je) vous aider"]],
+ ["La réunion commence à 14 heures.","À quelle heure commence la réunion ?",["à quelle heure","quand"]],
+ ["C'est Monsieur Dufour, le directeur.","Qui est-ce ?",["^qui"]],
+ ["Je suis ici pour trois jours.","Combien de temps restez-vous ?",["combien de temps","jusqu'à quand"]]
+],
+
+// EX 10 — Traduction des termes (/20) — the biggest section
+voc: [
+ // M1 L'entreprise
+ ["Ce commerce ___.","(went bankrupt)","a fait faillite","faire faillite"],
+ ["Combien d'___ y a-t-il dans cette rue ?","(warehouses)","entrepôts","un entrepôt"],
+ ["Je ne connais pas ___. Elle est nouvelle ?","(this brand)","cette marque","une marque → cette"],
+ ["Le ___ de Nestlé se trouve à Vevey.","(head office)","siège social|siège","le siège social"],
+ ["Nestlé ___ en 1867.","(was founded)","a été fondée|a été fondé","être fondé(e) en"],
+ ["Il ___ une petite entreprise familiale.","(manages)","gère","gérer : il gère"],
+ ["Le ___ vend aux détaillants.","(wholesaler)","grossiste","un grossiste"],
+ ["Nous travaillons avec un nouveau ___.","(supplier)","fournisseur","un fournisseur"],
+ ["Le ___ garantit ce produit deux ans.","(manufacturer)","fabricant","un fabricant"],
+ ["Ils vendent ___ et en gros.","(in retail)","au détail","vendre au détail"],
+ ["Prenez ___ jusqu'au troisième étage.","(the lift)","l'ascenseur","un ascenseur"],
+ ["Au ___, tournez à gauche.","(crossroads)","carrefour","un carrefour"],
+ ["Traversez au ___.","(pedestrian crossing)","passage piéton|passage pour piétons","un passage piéton"],
+ ["Le bureau est ___ la gare.","(opposite)","en face de","en face de"],
+ ["Allez ___ jusqu'au rond-point.","(straight on)","tout droit","tout droit"],
+ ["Il y a une ___ au deuxième étage.","(meeting room)","salle de réunion","une salle de réunion"],
+ ["Cette ___ produit des voitures.","(factory)","usine","une usine"],
+ ["Il travaille dans ___.","(fishing)","la pêche","la pêche"],
+ ["Il a ___ une entreprise à 25 ans.","(created / set up)","créé|monté|fondé","créer / monter une entreprise"],
+ // M2 Marketing
+ ["Elle porte toujours des vêtements ___.","(fashionable)","à la mode|tendance","à la mode"],
+ ["Je préfère les meubles ___.","(wooden)","en bois","en bois"],
+ ["Quelles sont les causes du ___ ?","(global warming)","réchauffement climatique","le réchauffement climatique"],
+ ["Il faudrait ___ moins de produits jetables.","(to consume)","consommer","consommer"],
+ ["Évitez les produits ___.","(disposable)","jetables","jetable"],
+ ["Ce sac est ___.","(high-end)","haut de gamme","haut de gamme"],
+ ["Ce modèle est complètement ___.","(out-dated)","démodé|ringard","démodé / ringard"],
+ ["Ce téléphone est ___.","(cheap)","bon marché|pas cher","bon marché (invariable)"],
+ ["Chez nous, il faut ___.","(sort the waste)","trier les déchets","trier les déchets"],
+ ["Ce produit a un bon ___.","(value for money)","rapport qualité-prix","le rapport qualité-prix"],
+ ["Nous avons reçu ___ gratuit.","(a sample)","un échantillon","un échantillon"],
+ ["Notre ___ : les jeunes de 18 à 25 ans.","(target)","cible","une cible"],
+ ["Il y a une ___ sur la colline.","(wind turbine)","éolienne","une éolienne"],
+ ["Notre principal ___ est allemand.","(competitor)","concurrent","un concurrent"],
+ ["Nous avons fait ___.","(a market study)","une étude de marché","une étude de marché"],
+ ["Il faut investir dans les ___.","(renewable energies)","énergies renouvelables","les énergies renouvelables"],
+ ["L'___ est en carton recyclé.","(packaging)","emballage","un emballage"],
+ ["Le meilleur marketing, c'est ___.","(word of mouth)","le bouche-à-oreille","le bouche-à-oreille"],
+ ["Cette valise est très ___.","(lightweight)","légère","léger, légère"],
+ ["Nous proposons une large ___ de produits.","(range)","gamme","une gamme"],
+ ["Les ___ sont collectées le lundi.","(household waste)","ordures ménagères","les ordures ménagères"],
+ ["Ne ___ pas l'eau !","(waste)","gaspillez|gaspille","gaspiller"],
+ ["Ces produits sont ___ pour l'environnement.","(harmful)","nocifs","nocif, nocive"],
+ ["Ils veulent ___ leurs clients.","(build loyalty with)","fidéliser","fidéliser les clients"],
+ // M3 Le travail
+ ["Je viens de ___ à un emploi près de chez moi.","(to apply)","postuler","postuler à / pour un poste"],
+ ["Les ouvriers ___, car ils ne sont pas contents.","(are on strike)","font grève|sont en grève","faire grève / être en grève"],
+ ["Elle travaille ___ depuis ses 25 ans.","(full-time)","à temps plein","à temps plein"],
+ ["Il travaille ___ pour s'occuper de ses enfants.","(part-time)","à mi-temps|à temps partiel","à mi-temps"],
+ ["Notre comptable ___. Il vous répondra dans 10 jours.","(is on leave)","est en congé","être en congé"],
+ ["Ils sont ___ que leur collègue démissionne.","(sad)","tristes","triste(s) — accord avec ils"],
+ ["Notre entreprise voudrait engager une personne ___.","(honest)","honnête","honnête"],
+ ["Le patron a ___ trois employés.","(fired)","licencié","licencier (≠ démissionner)"],
+ ["Elle a ___ pour un meilleur poste.","(resigned)","démissionné","démissionner"],
+ ["Il ___ depuis un an.","(is unemployed)","est au chômage","être au chômage"],
+ ["Mon père ___ l'année dernière.","(retired)","a pris sa retraite","prendre sa retraite"],
+ ["Demain, je passe ___.","(a job interview)","un entretien d'embauche","un entretien d'embauche"],
+ ["Ils vont ___ deux personnes.","(hire)","embaucher|engager|recruter","embaucher / engager / recruter"],
+ ["Elle ___ directrice.","(was promoted)","a été promue","être promu(e)"],
+ ["Il ___ un bon salaire.","(earns)","gagne|touche","gagner / toucher un salaire"],
+ ["C'est un collègue très ___.","(reliable)","fiable","fiable"],
+ ["Mon collègue est très ___.","(stubborn)","têtu|obstiné","têtu / obstiné"],
+ ["C'est une employée très ___.","(punctual)","ponctuelle","ponctuel, ponctuelle"],
+ ["Elle a signé un ___.","(permanent contract)","CDI|contrat à durée indéterminée","un CDI"],
+ ["Il n'est pas efficace, il est ___.","(lazy)","paresseux|fainéant","paresseux / fainéant"],
+ ["Il ___ à 40 ans : il est devenu professeur.","(changed careers)","s'est reconverti","se reconvertir"],
+ ["Elle fait un ___ de trois mois.","(internship)","stage","un stage"],
+ // M4 La technologie
+ ["Je n'ai pas d'___ pour terminer ce travail.","(a printer)","imprimante","une imprimante (pas d')"],
+ ["Veuillez ___ vos portables avant l'examen.","(to switch off)","éteindre","éteindre (≠ allumer)"],
+ ["Quel pays produit le plus de puces pour ___ ?","(AI)","l'intelligence artificielle|l'IA","l'intelligence artificielle"],
+ ["N'oubliez pas de ___ le fichier.","(save)","sauvegarder|enregistrer","sauvegarder"],
+ ["J'ai ___ le mail par erreur.","(deleted)","supprimé","supprimer"],
+ ["Branche ta ___ ici.","(USB stick)","clé USB","une clé USB"],
+ ["Mon ___ ne fonctionne plus.","(keyboard)","clavier","un clavier"],
+ ["Il faut ___ cette application.","(to download)","télécharger","télécharger"],
+ ["Elle a ___ une photo sur Instagram.","(posted)","publié","publier"],
+ ["J'ai oublié mon ___.","(password)","mot de passe","un mot de passe"],
+ ["Il faut ___ ce logiciel.","(install)","installer","installer"],
+ ["Ne restez pas trop longtemps devant ___.","(the screen)","l'écran","un écran"],
+ ["Le contrat est en ___.","(attachment)","pièce jointe","une pièce jointe"],
+ ["Elle a beaucoup d'___.","(followers)","abonnés","les abonnés"],
+ ["Comment est-ce que je peux ___ l'ordinateur ?","(switch on)","allumer","allumer"],
+ ["J'ai besoin d'une nouvelle ___.","(mouse)","souris","une souris"],
+ // M5 L'argent
+ ["Tu as reçu ___ de la société IDEFIX ?","(the invoice)","la facture","une facture"],
+ ["Si j'en commande 100, est-ce que vous me ___ ?","(give a discount)","faites une remise|ferez une remise|consentez une remise|accordez une remise","faire / consentir / accorder une remise"],
+ ["Je voudrais payer ___.","(in cash)","en espèces|en liquide","en espèces / en liquide"],
+ ["J'ai fait ___ de 500 euros.","(a bank transfer)","un virement","un virement"],
+ ["Je dois ___ de l'argent au distributeur.","(withdraw)","retirer","retirer (un retrait)"],
+ ["Le total ___ est de 1 105 euros.","(excluding taxes)","hors taxes|HT","hors taxes (HT)"],
+ ["Le prix ___ est de 1 166 euros.","(all taxes included)","toutes taxes comprises|TTC","toutes taxes comprises (TTC)"],
+ ["La ___ est le 30 juin.","(due date)","date d'échéance","la date d'échéance"],
+ ["Nous vous envoyons ___ pour la facture impayée.","(a reminder)","une relance|un rappel","une relance"],
+ ["Le ___ total est de 300 euros.","(amount)","montant","le montant"],
+ ["J'ai ouvert un ___.","(savings account)","compte d'épargne","un compte d'épargne"],
+ ["___ personnes sont venues à la conférence.","(about a hundred)","une centaine de","une centaine de"],
+ ["___ des étudiants ne dort pas assez.","(half)","la moitié","la moitié"],
+ ["J'ai acheté ___ d'œufs.","(a dozen)","une douzaine|une douzaine","une douzaine de"],
+ ["L'entreprise a beaucoup de ___.","(debts)","dettes","une dette"],
+ ["Le comptable prépare ___.","(the balance sheet)","le bilan","le bilan"],
+ ["Il n'a ___ acheté.","(nothing)","rien","ne … rien"],
+ ["Je ne vois ___ dans le bureau.","(nobody)","personne","ne … personne"],
+ ["Elle ne travaille ___ ici.","(no longer)","plus","ne … plus"],
+ ["Je ne suis ___ allé à Londres.","(never)","jamais","ne … jamais"],
+ ["Il faut ___ la facture avant vendredi.","(pay / settle)","régler|payer","régler une facture"],
+ ["Ce service est ___.","(free)","gratuit","gratuit, gratuite"],
+ // M6 Voyage d'affaires
+ ["À quelle heure est-ce que notre avion va ___ ?","(to take off)","décoller","décoller (≠ atterrir)"],
+ ["Ça fait une heure que je vous attends sur ___ 7.","(the platform)","le quai","le quai"],
+ ["Pour voyager confortablement, prenez la ___.","(business class)","classe affaires","la classe affaires"],
+ ["J'ai réservé ___ Bruxelles-Paris.","(a return ticket)","un aller-retour|un billet aller-retour","un aller-retour"],
+ ["N'oubliez pas votre ___.","(boarding pass)","carte d'embarquement","la carte d'embarquement"],
+ ["L'avion va ___ à 18 h.","(to land)","atterrir","atterrir"],
+ ["Notre ___ a deux heures de retard.","(flight)","vol","un vol"],
+ ["Je voudrais ___ une chambre pour deux nuits.","(to book)","réserver","réserver"],
+ ["Vos ___ sont trop lourds.","(luggage)","bagages","les bagages"],
+ ["Le vol est ___ à cause de la grève.","(cancelled)","annulé","annuler"],
+ ["Je voudrais une chambre ___.","(single)","simple|individuelle","une chambre simple"],
+ ["Elle part en ___ à Lyon.","(business trip)","voyage d'affaires","un voyage d'affaires"],
+ ["Après ce vol, j'ai ___.","(jet lag)","le décalage horaire|du décalage horaire","le décalage horaire"],
+ ["Vous avez une ___ à Francfort.","(connection)","correspondance","une correspondance"],
+ ["Je préfère une place côté ___.","(window)","fenêtre","côté fenêtre / côté couloir"],
+ ["Notre entreprise participe au ___ de l'automobile.","(trade fair)","salon","un salon"]
+],
+
+// EX 11 — Traduisez en français (/10, 5 sentences). [EN, model FR, must-groups]
+trans: [
+ ["I can't contact Ms Delacourt. What is her phone number?","Je ne peux pas contacter Madame Delacourt. Quel est son numéro de téléphone ?",[["ne peux pas (la )?(contacter|joindre)"],["quel est son numéro de téléphone"]]],
+ ["To buy a sandwich, take the elevator to the third floor and turn right.","Pour acheter un sandwich, prenez l'ascenseur jusqu'au troisième étage et tournez à droite.",[["pour acheter un sandwich"],["prenez l'ascenseur"],["troisième étage"],["tournez à droite"]]],
+ ["I'd like to order a book. Do you know a good online shop?","Je voudrais commander un livre. Connaissez-vous un bon magasin en ligne ?",[["(voudrais|aimerais) commander un livre"],["(connaissez-vous|est-ce que vous connaissez|connais-tu|est-ce que tu connais)"],["(magasin|commerce|boutique) en ligne"]]],
+ ["It's necessary that you are present in the meeting room.","Il faut que vous soyez présent dans la salle de réunion.",[["(il faut|il est nécessaire) que (vous soyez|tu sois)"],["salle de réunion"]]],
+ ["M. Dufour is responsible for the management of the company.","M. Dufour est responsable de la gestion de l'entreprise.",[["est responsable de la gestion"],["(de l'entreprise|de la société)"]]],
+ ["If I had more time, I would learn Spanish.","Si j'avais plus de temps, j'apprendrais l'espagnol.",[["si j'avais plus de temps"],["j'apprendrais l'espagnol"]]],
+ ["We have received your order.","Nous avons bien reçu votre commande.",[["avons (bien )?reçu votre commande"]]],
+ ["Could you send me the invoice?","Pourriez-vous m'envoyer la facture ?",[["(pourriez-vous|pourrais-tu|est-ce que vous pourriez|est-ce que tu pourrais) m'envoyer la facture"]]],
+ ["The meeting has been cancelled.","La réunion a été annulée.",[["la réunion a été annulée"]]],
+ ["She has just applied for a job in Brussels.","Elle vient de postuler à un emploi à Bruxelles.",[["elle vient de postuler"],["à bruxelles"]]],
+ ["Our head office is in Antwerp.","Notre siège social se trouve à Anvers.",[["notre siège"],["à anvers"]]],
+ ["This product is cheaper than the other one.","Ce produit est moins cher que l'autre.",[["(moins cher|meilleur marché) que l'autre"]]],
+ ["The workers are on strike because they want a higher salary.","Les ouvriers font grève parce qu'ils veulent un salaire plus élevé.",[["(font grève|sont en grève)"],["(parce qu'|car )"],["(salaire plus élevé|plus haut salaire|meilleur salaire)"]]],
+ ["I would like to book a single room for two nights.","Je voudrais réserver une chambre simple pour deux nuits.",[["(voudrais|aimerais) réserver une chambre (simple|individuelle)"],["pour deux nuits"]]],
+ ["Our plane took off at eight o'clock.","Notre avion a décollé à huit heures.",[["notre avion a décollé"],["à (huit|8) (heures|h)"]]],
+ ["Don't forget to save the file.","N'oubliez pas de sauvegarder le fichier.",[["n'oublie(z)? pas de (sauvegarder|enregistrer) le fichier"]]],
+ ["The company where I work sells wooden furniture.","L'entreprise où je travaille vend des meubles en bois.",[["où je travaille"],["vend des meubles en bois"]]],
+ ["I'm happy that you can come.","Je suis content que vous puissiez venir.",[["je suis (content|contente|heureux|heureuse) que"],["(vous puissiez|tu puisses) venir"]]],
+ ["We sell about a hundred bags per day.","Nous vendons une centaine de sacs par jour.",[["une centaine de sacs"],["par jour"]]],
+ ["Nobody answered my email.","Personne n'a répondu à mon e-mail.",[["personne n'a répondu à mon (e-mail|mail|courriel|message)"]]],
+ ["You have to pay before the due date.","Vous devez payer avant la date d'échéance.",[["(vous devez|tu dois|il faut) (payer|régler)"],["avant la date d'échéance"]]],
+ ["By working hard, she was promoted.","En travaillant dur, elle a été promue.",[["en travaillant"],["elle a été promue"]]],
+ ["Where is the platform for the train to Paris?","Où est le quai du train pour Paris ?",[["^où (est|se trouve) le quai"],["pour paris"]]],
+ ["I have never been to London.","Je ne suis jamais allé à Londres.",[["(je ne suis jamais allée?|je n'ai jamais été) à londres"]]],
+ ["Would you give me a discount if I order 100 pieces?","Est-ce que vous me feriez une remise si je commande cent pièces ?",[["(feriez|accorderiez|consentiriez|ferez|faites) une remise"],["si je commande"]]]
+],
+
+// EX 12 — Opinion + argument (/3). [statement, model]
+opin: [
+ ["« L'intelligence artificielle a des effets positifs pour la société. »","À mon avis, l'intelligence artificielle a des effets positifs pour la société, parce qu'elle nous fait gagner beaucoup de temps. Par exemple, les médecins peuvent analyser des radios beaucoup plus vite. Cependant, il faut que l'État contrôle son utilisation."],
+ ["« Le télétravail est meilleur que le travail au bureau. »","Selon moi, le télétravail n'est pas meilleur que le travail au bureau, parce qu'on perd le contact avec les collègues. Par exemple, il est plus difficile de résoudre un problème par mail qu'en face à face. C'est pourquoi je préfère travailler deux jours à la maison et trois jours au bureau."],
+ ["« Les influenceurs ont trop de pouvoir sur les jeunes. »","Je pense que les influenceurs ont trop de pouvoir sur les jeunes, parce que les jeunes croient souvent tout ce qu'ils disent. Par exemple, beaucoup de jeunes achètent des produits inutiles avec un code promo. Il faudrait donc mieux contrôler la publicité en ligne."],
+ ["« Il faut interdire les produits jetables. »","À mon avis, il faut interdire les produits jetables, parce qu'ils produisent énormément de déchets. Par exemple, une bouteille en plastique met des centaines d'années à disparaître. Les bouteilles consignées sont une meilleure solution."],
+ ["« Les cryptomonnaies remplaceront un jour l'argent liquide. »","Je ne pense pas que les cryptomonnaies remplacent un jour l'argent liquide, parce que leur valeur change trop vite. Par exemple, le bitcoin peut perdre 20 % en une seule journée. De plus, elles n'ont pas de cours légal."],
+ ["« Les voyages d'affaires sont inutiles grâce aux visioconférences. »","Selon moi, les voyages d'affaires restent utiles, parce qu'une rencontre en personne crée plus de confiance. Par exemple, il est plus facile de signer un contrat après un dîner avec un client. Mais pour les petites réunions, une visioconférence suffit."],
+ ["« Les jeunes passent trop de temps devant les écrans. »","Je pense que les jeunes passent trop de temps devant les écrans, parce que cela a des effets sur leur sommeil et leur concentration. Par exemple, beaucoup d'étudiants regardent leur téléphone jusqu'à minuit. Il vaudrait mieux éteindre son portable une heure avant de dormir."],
+ ["« L'argent fait le bonheur. »","À mon avis, l'argent ne fait pas le bonheur, mais il aide beaucoup. Par exemple, avec assez d'argent, on n'a pas de stress pour payer ses factures. Cependant, les amis et la famille sont plus importants que l'argent."]
+],
+
+// EX 13 — Complétez le mail (/2). blanks: [label, model, any-of patterns]
+mail: [
+ {title:"Courriel informel (invitation)", type:"informel", text:"(1) ……, (2) …… !\nJe voudrais t'inviter à la soirée pour fêter l'anniversaire de Luc, notre collègue. Tu as envie de nous accompagner le 6 février à 18 h ? Rdv au bureau !\n(3) …… avant le 1er février !\n(4) ……,\nJulie",
+  blanks:[["(1) salutation","Salut Marc",["^(salut|coucou|bonjour|cher|chère|hello)\\b"]],["(2) prise de contact","Comment vas-tu",["comment (vas-tu|ça va|tu vas)","j'espère que tu vas bien","^ça va","tu vas bien"]],["(3) demande de réponse","Réponds-moi",["réponds(-moi)?","dis-moi","fais-moi savoir","merci de me répondre","tiens-moi au courant","confirme"]],["(4) formule finale","Bises",["^(bises|bisous|à bientôt|à plus|amitiés|bonne journée|à demain|grosses bises|ciao)"]]]},
+ {title:"Courriel formel (invitation)", type:"formel", text:"(1) ……,\n(2) Nous avons …… de vous inviter à l'inauguration de notre nouveau magasin le 15 mars à 18 h.\n(3) …… votre présence avant le 10 mars.\n(4) ……,\nMarc Lambert, directeur commercial",
+  blanks:[["(1) formule d'interpellation","Madame, Monsieur",["^(madame|monsieur|madame, monsieur|chère madame|cher monsieur)"]],["(2) formule","le plaisir",["le plaisir","l'honneur"]],["(3) demande de confirmation","Merci de confirmer",["merci de (nous )?confirmer","veuillez (nous )?confirmer","nous vous prions de (nous )?confirmer","pourriez-vous (nous )?confirmer"]],["(4) formule finale","Salutations distinguées",["salutations distinguées","sincères salutations","cordialement","bien cordialement","veuillez agréer","nous vous prions d'agréer","nous vous prions de croire"]]]},
+ {title:"Relance de paiement (formel)", type:"formel", text:"(1) ……,\n(2) …… de notre part, vous n'avez pas réglé la facture n° 238 du 8 avril dont la date d'échéance était le 30 avril.\nNous vous (3) …… de bien vouloir régler cette somme dans les meilleurs délais.\n(4) ……,\nService comptabilité",
+  blanks:[["(1) formule d'interpellation","Madame, Monsieur",["^(madame|monsieur|madame, monsieur)"]],["(2) expression de relance","Sauf erreur",["^sauf erreur"]],["(3) verbe","prions",["^(prions|demandons)$"]],["(4) formule finale","Salutations distinguées",["salutations distinguées","sincères salutations","cordialement","veuillez agréer","nous vous prions d'agréer"]]]},
+ {title:"Courriel informel (réunion)", type:"informel", text:"(1) ……,\nMerci pour ton message ! Je ne peux pas venir à la réunion de jeudi : je suis en voyage d'affaires à Lyon.\n(2) …… m'envoyer le compte rendu ?\n(3) …… vendredi au bureau !\n(4) ……,\nSophie",
+  blanks:[["(1) salutation","Salut Paul",["^(salut|coucou|bonjour|cher|chère|hello)\\b"]],["(2) demande polie","Tu pourrais",["(tu pourrais|pourrais-tu|est-ce que tu pourrais|tu peux|peux-tu)"]],["(3) rendez-vous","À",["^(à|rendez-vous|rdv|on se voit)"]],["(4) formule finale","Bises",["^(bises|bisous|à bientôt|à plus|amitiés|bonne journée|grosses bises|ciao)"]]]},
+ {title:"Accusé de réception (formel)", type:"formel", text:"(1) ……,\nNous (2) …… bonne réception de votre commande n° 4521 du 3 mars.\nLa livraison aura lieu dans les cinq jours ouvrables.\n(3) …… pour toute question.\n(4) ……,\nLe service clients",
+  blanks:[["(1) formule d'interpellation","Madame, Monsieur",["^(madame|monsieur|madame, monsieur|cher client|chère cliente)"]],["(2) verbe","accusons",["^accusons$"]],["(3) formule","Nous restons à votre disposition",["restons à votre disposition","n'hésitez pas à nous contacter","contactez-nous"]],["(4) formule finale","Cordialement",["salutations distinguées","sincères salutations","cordialement","veuillez agréer","nous vous prions d'agréer"]]]}
+],
+
+// EX 14 — QCM (/10). [question, [a,b,c,d], index correct]
+mcq: [
+ ["Quelle formule peut-on employer à la fin d'un courriel formel ?",["Bonne journée !","Salut !","Salutations sincères !","Adieu !"],2],
+ ["Que faut-il faire des mails indésirables (spams) ?",["les liquider","les supprimer","les télécharger","les enregistrer"],1],
+ ["Que retrouve-t-on sur une facture ?",["une désignation","une décharge","une éolienne","un siège"],0],
+ ["On peut dire « accepter de faire une remise » ou :",["aviser une remise","adhérer une remise","consentir une remise","demander une remise"],2],
+ ["………… sont vos délais de livraison ?",["Quel","Quelle","Quels","Quelles"],2],
+ ["« Madame, je crois que… »",["vous vous êtes trompé","vous vous êtes trompée","vous vous êtes trompés","vous vous êtes trompées"],1],
+ ["Pour parler de votre dernier emploi, vous dites :",["Je répondrai aux mails.","Je passais des commandes.","J'accueillerais les visiteurs.","J'ai une présentation soignée."],1],
+ ["Pour voyager confortablement en avion, prenez une place en classe…",["économique","spéciale","affaires","de luxe"],2],
+ ["Indiquez un synonyme de « recruter » :",["licencier","envoyer","embaucher","appliquer"],2],
+ ["Un synonyme de « j'accuse réception » :",["la réception a commis une erreur","j'ai bien reçu","on m'a accusé d'un crime","j'accueille les clients à la réception"],1],
+ ["………… est votre adresse e-mail ?",["Quel","Quelle","Quels","Quelles"],1],
+ ["Un synonyme de « licencier » :",["renvoyer","embaucher","promouvoir","postuler"],0],
+ ["Le contraire de « démodé » :",["ringard","tendance","jetable","bas de gamme"],1],
+ ["TTC signifie :",["tout temps compris","toutes taxes comprises","taux de TVA compris","total des taxes calculé"],1],
+ ["« Payer en liquide » =",["payer en espèces","payer par carte","payer par virement","payer en ligne"],0],
+ ["Une personne qui ne veut jamais dépenser son argent est…",["généreuse","avare","bavarde","franche"],1],
+ ["Dans le bilan, les créances clients se trouvent…",["au passif","dans les capitaux propres","dans l'actif circulant","dans les dettes"],2],
+ ["Dans le bilan, ce que l'entreprise possède =",["le passif","l'actif","la dette","l'emprunt"],1],
+ ["« Ce colis ………… à Anvers. » (arriver, P.C.)",["a arrivé","est arrivé","est arrivée","ont arrivé"],1],
+ ["Choisissez la phrase correcte :",["Je vais en Portugal.","Je vais au Portugal.","Je vais à Portugal.","Je vais aux Portugal."],1],
+ ["« C'est le collègue ………… je t'ai parlé. »",["qui","que","dont","où"],2],
+ ["Pour commencer un courriel à un ami :",["Madame,","Salut Paul !","Salutations distinguées,","Veuillez agréer,"],1],
+ ["« Si j'avais le temps, je ………… »",["viendrai","viendrais","viens","serais venu"],1],
+ ["« Il faut que tu ………… à l'heure. »",["es","sois","seras","serais"],1],
+ ["Un synonyme de « monter une entreprise » :",["créer une entreprise","gérer une entreprise","licencier","faire faillite"],0],
+ ["Un « fournisseur »…",["achète vos produits","vous livre des marchandises","travaille à la caisse","contrôle les factures"],1],
+ ["Le contraire de « atterrir » :",["arriver","décoller","embarquer","annuler"],1],
+ ["Où attend-on le train ?",["sur le quai","sur la piste","au comptoir d'enregistrement","à la porte d'embarquement"],0],
+ ["Quand une entreprise ne peut plus payer ses dettes, elle…",["fait grève","fait faillite","fait une remise","fait la promotion"],1],
+ ["« Travailler à mi-temps » signifie :",["travailler la nuit","travailler la moitié du temps normal","travailler à temps plein","être au chômage"],1],
+ ["« Ce produit est ………… que l'autre. » (bon, +)",["plus bon","meilleur","mieux","plus meilleur"],1],
+ ["« Elle parle français ………… que moi. » (bien, +)",["meilleur","plus bien","mieux","meilleure"],2],
+ ["Un « échantillon », c'est…",["un petit produit gratuit pour tester","une remise","une facture","un emballage"],0],
+ ["Un document envoyé avec un courriel est…",["une pièce jointe","un objet","un abonné","un fil d'actualité"],0],
+ ["« Je n'ai vu ………… au bureau. » (nobody)",["personne","rien","jamais","aucun"],0],
+ ["« Une douzaine » =",["environ 10","12","environ 20","environ 100"],1],
+ ["Pour réserver à l'hôtel, vous dites :",["Je voudrais réserver une chambre double.","Je voudrais décoller une chambre.","Je voudrais enregistrer une chambre.","Je voudrais louer un quai."],0],
+ ["« En ………… ce document, vous acceptez les conditions. »",["signant","signé","signer","signez"],0],
+ ["« Chaque employé ………… un badge. »",["reçoivent","reçoit","recevons","reçu"],1],
+ ["L'actif immobilisé contient, par exemple :",["les machines","les dettes","les emprunts","les créances clients"],0]
+],
+
+// Vocabulary pairs EN→FR for M3–M6 (M1–M2 come from the Quizlet decks)
+vocab_extra: {
+ "M3 Le travail": [
+  ["to look for a job","chercher un emploi"],["to apply (for a position)","postuler (à un poste)"],["to send one's application","envoyer sa candidature"],["a job interview","un entretien d'embauche"],["to hire (3 ways)","embaucher = engager = recruter"],["to work part-time","travailler à mi-temps"],["to work full-time","travailler à temps plein"],["to earn a salary","toucher un salaire"],["to go on strike","faire grève"],["to be promoted","être promu"],["to retire","prendre sa retraite"],["to change careers","se reconvertir"],["to fire (someone)","licencier"],["to resign","démissionner"],["to be unemployed","être au chômage"],["a fixed-term contract","un CDD"],["a permanent contract","un CDI"],["an internship","un stage"],["to take leave","prendre congé"],["a high salary","un salaire élevé"]
+ ],
+ "M4 La technologie": [
+  ["a file","un fichier"],["to save","sauvegarder"],["to copy","copier"],["to paste","coller"],["to rename","renommer"],["to share","partager"],["to delete","supprimer"],["a screen","un écran"],["a keyboard","un clavier"],["a mouse","une souris"],["a key (keyboard)","une touche"],["a USB stick","une clé USB"],["a printer","une imprimante"],["a speaker","une enceinte"],["a cable","un câble"],["to create an account","créer un compte"],["to follow","suivre"],["to post, to publish","publier"],["a comment","un commentaire"],["the news feed","le fil d'actualité"],["the followers","les abonnés"],["to download","télécharger"],["to switch on","allumer"],["to switch off","éteindre"],["to plug in","brancher"],["a piece of software","un logiciel"],["a password","un mot de passe"],["an attachment","une pièce jointe"],["the subject (of an email)","l'objet"],["a laptop","un ordinateur portable"],["artificial intelligence","l'intelligence artificielle"]
+ ],
+ "M5 L'argent": [
+  ["an invoice","une facture"],["a discount","une remise"],["the amount","le montant"],["excluding taxes","hors taxes"],["all taxes included","toutes taxes comprises"],["VAT","la TVA"],["the due date","la date d'échéance"],["the payment deadline","le délai de paiement"],["an order","une commande"],["cash (2 ways)","des espèces = du liquide"],["a banknote","un billet"],["a coin","une pièce de monnaie"],["a bank card","une carte bancaire"],["a bank transfer","un virement"],["a direct debit","un prélèvement"],["a withdrawal","un retrait"],["to withdraw","retirer"],["to deposit (money)","déposer"],["a (payment) reminder","une relance"],["to send a reminder","relancer"],["a savings account","un compte d'épargne"],["an interest rate","un taux d'intérêt"],["savings","les économies"],["to close an account","clôturer un compte"],["the balance sheet","le bilan"],["assets","l'actif"],["liabilities","le passif"],["debts","les dettes"],["a loan","un emprunt"],["trade debtors","les créances clients"],["capital and reserves","les capitaux propres"],["fixed assets","l'actif immobilisé"],["current assets","l'actif circulant"],["half","la moitié"],["a third","un tiers"],["a quarter","un quart"],["about ten","une dizaine"],["a dozen","une douzaine"],["about a hundred","une centaine"],["about a thousand","un millier"],["to settle (an invoice)","régler"],["to go bankrupt","faire faillite"],["to reimburse","rembourser"],["free (of charge)","gratuit"]
+ ],
+ "M6 Voyage d'affaires": [
+  ["a business trip","un voyage d'affaires"],["a flight","un vol"],["to take off","décoller"],["to land","atterrir"],["the boarding","l'embarquement"],["a boarding pass","une carte d'embarquement"],["the check-in","l'enregistrement"],["the luggage","les bagages"],["a suitcase","une valise"],["the platform","le quai"],["the station","la gare"],["a return ticket","un aller-retour"],["a one-way ticket","un aller simple"],["business class","la classe affaires"],["economy class","la classe économique"],["to book","réserver"],["a single room","une chambre simple"],["a double room","une chambre double"],["late, delayed","en retard"],["cancelled","annulé"],["jet lag","le décalage horaire"],["the exit","la sortie"],["a connection (train/flight)","une correspondance"],["a window seat","une place côté fenêtre"],["an aisle seat","une place côté couloir"],["a trade fair","un salon"],["to be happy that","être content que"],["to be sad that","être triste que"],["to be afraid that","avoir peur que"],["it is necessary that","il faut que"]
+ ]
+}
+};
+
+DATA.vocab_decks = {"M1 L'entreprise": [["the management", "la gestion"], ["a history (of a company)", "un historique"], ["a founder (m. / f.)", "un fondateur, une fondatrice"], ["a brand", "une marque"], ["a main office, head office", "un siège social"], ["a public limited company (abbr.)", "une SA"], ["a non-profit organization (abbr.)", "une ASBL"], ["a private limited company (abbr.)", "une SRL"], ["to create a company (2 ways)", "créer une entreprise = monter une entreprise"], ["to develop", "développer"], ["to found", "fonder"], ["to manage", "gérer"], ["a sector", "un secteur"], ["the industry", "l'industrie (f.)"], ["cattle rearing", "l'élevage (m.)"], ["agriculture", "l'agriculture (f.)"], ["fishing", "la pêche"], ["building (sector)", "la construction"], ["services", "les services"], ["the trade (sector)", "le commerce"], ["the bank", "la banque"], ["a butchery", "une boucherie"], ["a bakery", "une boulangerie"], ["a mall, a shopping centre", "un centre commercial"], ["a church", "une église"], ["a grocer's shop", "une épicerie"], ["a hospital", "un hôpital"], ["a shop, a store", "un magasin"], ["a pharmacy", "une pharmacie"], ["a swimming pool", "une piscine"], ["a supermarket", "un supermarché"], ["a minimarket", "une supérette"], ["a boutique", "une boutique"], ["a department store", "une grande surface"], ["craftsmanship", "l'artisanat (m.)"], ["to buy", "acheter"], ["to produce, to manufacture (fab…)", "fabriquer"], ["to sell, to trade (faire …)", "faire du commerce"], ["to produce (prod…)", "produire"], ["to sell in retail", "vendre au détail"], ["to sell in wholesale", "vendre en gros"], ["an online shop", "un commerce en ligne"], ["fair trade", "le commerce équitable"], ["a retailer", "un détaillant"], ["a manufacturer", "un fabricant"], ["a supplier", "un fournisseur"], ["a wholesaler", "un grossiste"], ["a crossroads", "un carrefour"], ["a traffic light", "un feu (de signalisation)"], ["a river (flowing to the sea)", "un fleuve"], ["a river (inland)", "une rivière"], ["a pedestrian crossing", "un passage piéton"], ["a bridge", "un pont"], ["a roundabout", "un rond-point"], ["a street", "une rue"], ["a lane", "une voie"], ["to cross", "traverser"], ["to turn (right / left)", "tourner (à droite / à gauche)"], ["to get on (a bus)", "monter dans"], ["to get off (a bus)", "descendre de"], ["(to take) the stairs", "(prendre) les escaliers"], ["an elevator, a lift", "un ascenseur"], ["an office", "un bureau"], ["a cafeteria", "une cafétéria"], ["a warehouse", "un entrepôt"], ["a meeting room", "une salle de réunion"], ["a factory", "une usine"], ["Germany", "l'Allemagne (f.)"], ["Belgium", "la Belgique"], ["China", "la Chine"], ["Spain", "l'Espagne (f.)"], ["France", "la France"], ["Greece", "la Grèce"], ["Italy", "l'Italie (f.)"], ["Mexico", "le Mexique"], ["Poland", "la Pologne"], ["Russia", "la Russie"], ["Switzerland", "la Suisse"], ["Portugal", "le Portugal"], ["the United Kingdom", "le Royaume-Uni"], ["the United States", "les États-Unis"], ["Antwerp", "Anvers"], ["Brussels", "Bruxelles"], ["London", "Londres"], ["a railway", "un chemin de fer"], ["a car park", "un parking"], ["a pavement, a sidewalk", "un trottoir"], ["a road sign", "un panneau de signalisation"], ["roadworks", "des travaux routiers"], ["an (office) building", "un immeuble (de bureaux)"], ["a bus stop", "un arrêt de bus"], ["I go straight on", "je vais tout droit"], ["I take the first / second street on the right", "je prends la première / deuxième rue à droite"], ["it's near the stadium", "c'est près du stade"], ["it's between the park and the town hall", "c'est entre le parc et la mairie"], ["opposite / across from it there is a roundabout", "en face, il y a un rond-point"], ["in front, there is a school", "devant, il y a une école"], ["behind, there is the nursery", "derrière, il y a la crèche"], ["next to it, there is a car park", "à côté, il y a un parking"]], "M2 Le marketing": [["a product", "un produit"], ["a model", "un modèle"], ["cheap (2 words)", "bon marché"], ["expensive", "cher, chère"], ["classical", "classique"], ["comfortable", "confortable"], ["high-end", "haut de gamme"], ["low-end", "bas de gamme"], ["original", "original, originale"], ["practical", "pratique"], ["solid", "solide"], ["fashionable (à …)", "à la mode"], ["trendy (2 words)", "tendance, branché"], ["out-dated (2 words)", "ringard, démodé"], ["foldable", "pliable"], ["must-have", "indispensable"], ["powerful", "puissant, puissante"], ["efficient", "performant, performante"], ["fragile", "fragile"], ["impractical", "peu pratique"], ["weak", "faible"], ["a color", "une couleur"], ["a colorway", "un coloris"], ["white", "blanc, blanche"], ["blue", "bleu, bleue"], ["brown", "brun, brune"], ["grey", "gris, grise"], ["yellow", "jaune"], ["black", "noir, noire"], ["pink", "rose"], ["red", "rouge"], ["green", "vert, verte"], ["multicolored", "multicolore"], ["wooden", "en bois"], ["in leather", "en cuir"], ["(in) iron", "en fer"], ["in metal", "en métal"], ["in plastic", "en plastique"], ["in glass", "en verre"], ["in silk", "en soie"], ["in wool", "en laine"], ["in gold", "en or"], ["in silver", "en argent"], ["in cardboard", "en carton"], ["square", "carré, carrée"], ["round", "rond, ronde"], ["oblong", "allongé, allongée"], ["(a)symmetrical", "(a)symétrique"], ["sharp, pointy", "pointu, pointue"], ["hollow (m. / f.)", "creux, creuse"], ["lightweight (m. / f.)", "léger, légère"], ["heavy", "lourd, lourde"], ["it is used to …", "ça sert à …"], ["it allows …", "ça permet de …"], ["it's designed to …", "c'est conçu pour …"], ["a parcel", "un colis"], ["a package (packaging)", "un emballage"], ["a punnet", "une barquette"], ["a jar", "un bocal"], ["a box, a tin", "une boîte"], ["a bottle", "une bouteille"], ["a carton (of milk, juice)", "une brique"], ["a crate (une …)", "une caisse"], ["a can", "une cannette"], ["a crate (un …, for bottles)", "un casier"], ["a basket", "un panier"], ["a packet", "un paquet"], ["a bag", "un sac"], ["a glass", "un verre"], ["a film (wrap)", "un film"], ["bubble wrap", "un film à bulles anti-choc"], ["a logo", "un logo"], ["a brand", "une marque"], ["fair trade", "le commerce équitable"], ["ecological", "écologique"], ["the climate", "le climat"], ["an ecosystem", "un écosystème"], ["degradation of the environment", "la détérioration de l'environnement"], ["global warming", "le réchauffement climatique"], ["climate change", "le changement climatique"], ["the rubbish, waste", "les déchets (m.)"], ["industrial waste", "les déchets industriels"], ["household waste", "les ordures ménagères"], ["to sort waste", "trier les déchets"], ["waste separation, sorting", "le tri des déchets"], ["to waste", "gaspiller"], ["the waste(fulness)", "le gaspillage"], ["disposable products", "des produits jetables (m.)"], ["harmful (m. / f.)", "nocif, nocive"], ["to pollute", "polluer"], ["a landfill, a dump", "une décharge"], ["to recycle", "recycler"], ["the recycling", "le recyclage"], ["a returnable bottle", "une bouteille consignée"], ["fossil fuels", "les énergies fossiles (f.)"], ["renewable energies", "les énergies renouvelables"], ["a power plant", "une centrale"], ["coal", "le charbon"], ["oil (petroleum)", "le pétrole"], ["a wind turbine", "une éolienne"], ["a solar panel", "un panneau solaire"], ["the market", "le marché"], ["a competitor", "un concurrent"], ["competitive", "concurrentiel, concurrentielle"], ["a distributor, a dealer", "un distributeur"], ["a consumer", "un consommateur"], ["to consume", "consommer"], ["to segment", "segmenter"], ["a segment", "un segment"], ["a target", "une cible"], ["to target", "cibler"], ["a market niche (un …)", "un créneau"], ["a market niche (une …)", "une niche"], ["a market study", "une étude de marché"], ["a range (of products)", "une gamme"], ["to position", "positionner"], ["the positioning", "le positionnement"], ["the offer, supply", "l'offre (f.)"], ["the demand", "la demande"], ["a marketing strategy", "une stratégie marketing"], ["the promotion", "la promotion"], ["to promote", "promouvoir"], ["a sample", "un échantillon"], ["sponsoring", "le sponsoring"], ["sponsorship", "le parrainage"], ["word-of-mouth advertising", "le bouche-à-oreille"], ["the budget", "le budget"], ["marketing mix", "le marketing mix"], ["an influencer", "un influenceur"], ["to broadcast a commercial", "diffuser un spot"], ["broadcasting", "la diffusion"], ["online advertising", "la publicité en ligne"], ["a promo code (influencer)", "un code promo influenceur"], ["the reach", "la portée"], ["unboxing (French equivalent)", "le déballage d'un produit"], ["to diversify the customer base", "diversifier la clientèle"], ["to build customer loyalty", "fidéliser les clients"], ["value for money", "le rapport qualité-prix"]], "M3 Qualités et défauts": [["lazy", "paresseux, paresseuse = fainéant(e)"], ["selfish", "égoïste"], ["chatty, talkative", "bavard(e)"], ["competitive", "compétitif, compétitive"], ["impatient", "impatient(e)"], ["warm, cordial", "chaleureux, chaleureuse"], ["amiable, likeable", "aimable"], ["stingy", "avare = radin(e)"], ["honest", "honnête"], ["sincere", "sincère"], ["introverted", "introverti(e)"], ["extraverted", "extraverti(e)"], ["communicative", "communicatif, communicative"], ["rigorous, thorough", "rigoureux, rigoureuse"], ["persevering, steadfast", "persévérant(e)"], ["respectful", "respectueux, respectueuse"], ["dreamy", "rêveur, rêveuse"], ["creative", "créatif, créative"], ["inventive, resourceful", "inventif, inventive"], ["enterprising, undertaking", "entreprenant(e)"], ["frank, straightforward", "franc, franche"], ["social", "sociable"], ["stubborn", "têtu(e) = obstiné(e)"], ["pessimistic", "pessimiste"], ["optimistic", "optimiste"], ["jealous", "jaloux, jalouse"], ["organized", "organisé(e)"], ["perfectionist", "perfectionniste"], ["chaotic", "chaotique"], ["dynamic", "dynamique"], ["ambitious", "ambitieux, ambitieuse"], ["realistic", "réaliste"], ["kind, nice", "gentil(le)"], ["spontaneous", "spontané(e)"], ["timid", "timide"], ["calm", "calme"], ["tolerant", "tolérant(e)"], ["discreet", "discret, discrète"], ["methodical", "méthodique"], ["autonomous", "autonome"], ["independent", "indépendant(e)"], ["flexible", "flexible"], ["reliable, dependable, trustworthy", "fiable"], ["tidy, orderly", "ordonné(e)"], ["punctual, reliable", "ponctuel"], ["impulsive", "impulsif, impulsive"], ["distracted, absent-minded", "distrait(e)"]]};
+
+</script>
+<script>
+"use strict";
+// ---------- sections (order + weight of the real model exam) ----------
+const SECTIONS = [
+ {id:"conj", n:1, title:"Conjuguez au temps demandé", pts:15, mock:20, kind:"fill", tip:"Radical + terminaison, accents, accord du participe."},
+ {id:"si", n:2, title:"Temps qui convient (phrases avec si)", pts:5, mock:5, kind:"fill", tip:"si + présent → présent/futur/impératif · si + imparfait → conditionnel · si + PQP → cond. passé"},
+ {id:"mood", n:3, title:"Subjonctif ou indicatif", pts:5, mock:5, kind:"fill", tip:"À l'examen : relier deux colonnes et écrire la phrase entière. Le piège = le mode du verbe."},
+ {id:"open", n:4, title:"Complétez (min. 7 mots)", pts:5, mock:5, kind:"open", tip:"Le début impose le temps : si + imparfait → conditionnel, il faut que → subjonctif…"},
+ {id:"rel", n:5, title:"qui · que · dont · où", pts:5, mock:5, kind:"fill", tip:"qui = sujet · que = COD · dont = de + … · où = lieu/temps"},
+ {id:"adj", n:6, title:"Faites les accords", pts:5, mock:7, kind:"fill", tip:"Genre + nombre. orange/marron/couleurs composées : invariables."},
+ {id:"geo", n:7, title:"Noms géographiques", pts:5, mock:5, kind:"fill", tip:"en + féminin · au + masculin · aux + pluriel · à + ville · sujet → la/le/les"},
+ {id:"comp", n:8, title:"Degrés de comparaison", pts:5, mock:5, kind:"pattern", tip:"plus/moins/aussi + adj + que · plus de/moins de/autant de + nom · verbe + autant que · meilleur/mieux"},
+ {id:"quest", n:9, title:"Posez une question adéquate", pts:5, mock:5, kind:"pattern", tip:"Mot interrogatif + inversion ou est-ce que."},
+ {id:"voc", n:10, title:"Traduction des termes", pts:20, mock:20, kind:"fill", tip:"LA plus grosse partie : vocabulaire M1–M6, accents compris."},
+ {id:"trans", n:11, title:"Traduisez en français", pts:10, mock:5, kind:"pattern", tip:"2 points par phrase. Structures du cours, vouvoiement."},
+ {id:"opin", n:12, title:"Opinion + argument", pts:3, mock:1, kind:"open", tip:"Opinion + parce que + exemple + connecteur."},
+ {id:"mail", n:13, title:"Complétez le mail", pts:2, mock:1, kind:"mail", tip:"Formel : Madame, Monsieur, … Salutations distinguées. Informel : Salut…, Bises."},
+ {id:"mcq", n:14, title:"Choisissez la bonne option (QCM)", pts:10, mock:10, kind:"mcq", tip:"Vocabulaire professionnel + grammaire."}
+];
+const SEC = Object.fromEntries(SECTIONS.map(s=>[s.id,s]));
+
+// ---------- storage ----------
+const KEY="fr3w_v1";
+let ST; try{ST=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){ST={}}
+ST.errors=ST.errors||{}; ST.stats=ST.stats||{}; ST.history=ST.history||[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
+
+// ---------- text helpers ----------
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function norm(s){
+  return String(s||"").normalize("NFC")
+   .replace(/[’‘`´ʼ]/g,"'").replace(/[«»“”]/g,'"').replace(/œ/g,"oe").replace(/Œ/g,"oe")
+   .replace(/ /g," ").replace(/\s+/g," ").trim().toLowerCase()
+   .replace(/\s*'\s*/g,"'").replace(/\s+([?!:;.,])/g,"$1").replace(/[\s.!?;:,]+$/,"").trim();
+}
+function noAcc(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ç/g,"c")}
+function words(s){return (String(s).trim().match(/[^\s]+/g)||[]).length}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pick(a,n){return shuffle(a).slice(0,n)}
+
+// ---------- vocab alternatives ----------
+function vocabAlts(fr){
+  let base=fr.replace(/\((m|f|m\.|f\.|m\. \/ f\.|f\.\/m\.)\.?\)/g,"").replace(/\s+/g," ").trim();
+  const out=new Set([fr.trim(),base]);
+  const parts=[base];
+  base.split(/\s+=\s+/).forEach(p=>parts.push(p.trim()));
+  parts.slice().forEach(p=>p.split(/,\s+/).forEach(q=>parts.push(q.trim())));
+  parts.forEach(p=>{
+    out.add(p);
+    if(/ \/ /.test(p)){out.add(p.replace(/(\S+) \/ \S+/,"$1"));out.add(p.replace(/\S+ \/ (\S+)/,"$1"));}
+    if(/\(/.test(p)){
+      out.add(p.replace(/\s*\([^)]*\)\s*/g," ").replace(/\s+/g," ").trim());
+      out.add(p.replace(/[()]/g,"").replace(/\s+/g," ").trim());
+      // fainéant(e), gentil(le)
+      out.add(p.replace(/([a-zà-ÿ])\(([a-zà-ÿ]+)\)/gi,"$1"));
+      out.add(p.replace(/([a-zà-ÿ])\(([a-zà-ÿ]+)\)/gi,"$1$2"));
+    }
+  });
+  return [...out].filter(x=>x && x.length>0);
+}
+
+// ---------- checking ----------
+function checkFill(user, answers){
+  const u=norm(user);
+  const alts=answers.split("|");
+  if(!u) return {ok:false,empty:true,why:""};
+  for(const a of alts){ if(u===norm(a)) return {ok:true}; }
+  let why="";
+  for(const a of alts){
+    const A=norm(a);
+    if(noAcc(u)===noAcc(A)){why="Seulement un accent / la cédille — à l'examen, c'est une faute (compte faux)."; break;}
+    if(u.replace(/-/g," ")===A.replace(/-/g," ")){why="Il manque (ou il y a en trop) un trait d'union."; break;}
+    if(u.replace(/[^a-zà-ÿ]/g,"")===A.replace(/[^a-zà-ÿ]/g,"")){why="Ponctuation / apostrophe / espace."; break;}
+    if(u+"s"===A||u+"e"===A||u+"es"===A||u===A+"s"||u===A+"e"||u===A+"es"){why="Accord (genre / nombre) incorrect."; break;}
+  }
+  return {ok:false,why};
+}
+function rx(p){try{return new RegExp(p,"u")}catch(e){return /$^/}}
+function checkPattern(user, groups){ // groups: [[alt,...],...] all must pass
+  const u=norm(user);
+  if(!u) return {ok:false,score:0,empty:true,missing:groups.map(g=>g[0])};
+  let pass=0; const missing=[];
+  groups.forEach(g=>{ if(g.some(p=>rx(p).test(u))) pass++; else missing.push(g[0]); });
+  return {ok:pass===groups.length, score:pass/groups.length, missing};
+}
+
+// ---------- items ----------
+function itemsOf(sid){
+  const raw=DATA[sid]||[];
+  return raw.map((it,i)=>({sid,i,id:sid+":"+i,it}));
+}
+function vocabDecks(){
+  const d={};
+  Object.entries(DATA.vocab_decks||{}).forEach(([k,v])=>d[k]=v);
+  Object.entries(DATA.vocab_extra||{}).forEach(([k,v])=>d[k]=v);
+  return d;
+}
+function vocabItem(deck,i){return {sid:"vocab",i,id:"vocab:"+deck+":"+i,deck,it:vocabDecks()[deck][i]}}
+function resolve(id){
+  if(id.startsWith("vocab:")){const p=id.split(":");const deck=p.slice(1,-1).join(":");return vocabItem(deck,+p[p.length-1])}
+  const [sid,i]=id.split(":"); return {sid,i:+i,id,it:DATA[sid][+i]};
+}
+
+// ---------- error log (3 clean repeats = fixed) ----------
+function logResult(id, ok, reviewMode){
+  const sid=id.split(":")[0];
+  ST.stats[sid]=ST.stats[sid]||{done:0,ok:0}; ST.stats[sid].done++; if(ok) ST.stats[sid].ok++;
+  const e=ST.errors[id];
+  if(!ok){ ST.errors[id]={streak:0,miss:(e?e.miss:0)+1,t:Date.now()}; }
+  else if(e){ e.streak=(e.streak||0)+1; if(e.streak>=3) delete ST.errors[id]; }
+  save(); updErr();
+}
+function updErr(){const n=Object.keys(ST.errors).length;document.getElementById("errcount").textContent=n?"("+n+")":"";}
+
+// ---------- accent bar ----------
+let lastField=null;
+document.addEventListener("focusin",e=>{if(e.target.matches("input[type=text],textarea")) lastField=e.target;});
+const ACC=["é","è","ê","ë","à","â","ç","ù","û","ô","î","ï","œ","'","É","È","À","Ç","«","»"];
+document.getElementById("accbar").innerHTML=ACC.map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+document.getElementById("accbar").addEventListener("mousedown",e=>e.preventDefault());
+document.getElementById("accbar").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b||!lastField) return;
+  const c=b.dataset.c, f=lastField, s=f.selectionStart??f.value.length, en=f.selectionEnd??s;
+  f.value=f.value.slice(0,s)+c+f.value.slice(en); f.focus(); f.setSelectionRange(s+c.length,s+c.length);
+  f.dispatchEvent(new Event("input"));
+});
+
+// ---------- views ----------
+const app=document.getElementById("app");
+document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("button"); if(b) show(b.dataset.v);});
+function setNav(v){document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));}
+let timerInt=null;
+function show(v){ if(timerInt){clearInterval(timerInt);timerInt=null;} setNav(v); window.scrollTo(0,0);
+  ({home:viewHome,mock:viewMockStart,vocab:viewVocab,errors:viewErrors,rules:viewRules})[v](); }
+
+function viewHome(){
+  let h=`<div class="card"><b>Comment s'entraîner</b><div class="note">Choisis une partie (dans l'ordre de l'examen modèle). 10 questions par série. Correction <b>stricte</b> : un accent ou un accord = faux, comme à l'examen. Chaque faute va dans « Mes erreurs » ; elle disparaît après <b>3 bonnes réponses de suite</b>. Les plus grosses parties : <b>10 (20 pts)</b>, <b>1 (15 pts)</b>, <b>11 et 14 (10 pts)</b>.</div></div><div class="grid">`;
+  SECTIONS.forEach(s=>{
+    const st=ST.stats[s.id]||{done:0,ok:0}; const pct=st.done?Math.round(100*st.ok/st.done):0;
+    const nItems=(DATA[s.id]||[]).length;
+    h+=`<div class="sec" data-s="${s.id}"><span class="pts">${s.pts} pts</span><b>${s.n}. ${esc(s.title)}</b><div class="meta">${nItems} exercices · ${st.done? pct+"% juste ("+st.done+")":"pas encore fait"}</div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+  });
+  h+=`</div>`;
+  app.innerHTML=h;
+  app.querySelectorAll(".sec").forEach(el=>el.onclick=()=>startPractice(el.dataset.s));
+}
+
+// ---------- practice session ----------
+let P=null;
+function startPractice(sid, ids, review){
+  let list;
+  if(ids) list=shuffle(ids.map(resolve));
+  else { const all=itemsOf(sid); list=pick(all, Math.min(sid==="mail"?3:10, all.length)); }
+  P={sid,list,k:0,ok:0,review:!!review,wrong:[]};
+  renderP();
+}
+function headerP(){
+  const t = P.review? "Révision des erreurs" : (P.sid==="vocab"? "Vocabulaire · "+P.deck : SEC[P.sid].n+". "+SEC[P.sid].title);
+  return `<div class="row" style="justify-content:space-between"><span class="pill">${esc(t)}</span><span class="pill">${P.k+1} / ${P.list.length} · ${P.ok} juste</span></div>`;
+}
+function renderP(){
+  if(P.k>=P.list.length) return endP();
+  const x=P.list[P.k];
+  let h=`<div class="card">${headerP()}`;
+  if(!P.review && SEC[P.sid]) h+=`<div class="note">${esc(SEC[P.sid].tip)}</div>`;
+  h+=renderItemBody(x,"p");
+  h+=`<div class="row"><button class="btn pri" id="chk">Vérifier (Entrée)</button><button class="btn" id="skip">Je ne sais pas</button><button class="btn" id="quit">Arrêter</button></div><div id="fbp"></div></div>`;
+  app.innerHTML=h;
+  P.checked=false; P.selfDone=false;
+  const f=app.querySelector("input[type=text],textarea"); if(f) f.focus();
+  document.getElementById("chk").onclick=()=>{ if(P.checked) next(); else checkP(false); };
+  document.getElementById("skip").onclick=()=>checkP(true);
+  document.getElementById("quit").onclick=()=>endP();
+  const ta=document.getElementById("pin"), wc=document.getElementById("pwc");
+  if(ta && wc) ta.addEventListener("input",()=>{wc.textContent=words(ta.value)+" mots (minimum 7)";});
+}
+// one global Enter handler: check, then next (Cmd/Ctrl+Enter inside a textarea)
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Enter") return;
+  const chk=document.getElementById("chk"); if(!chk||!P) return;
+  const a=document.activeElement;
+  if(a && a.tagName==="TEXTAREA" && !(e.metaKey||e.ctrlKey)) return;
+  e.preventDefault(); if(!chk.disabled) chk.click();
+});
+function next(){P.k++;renderP();}
+function renderItemBody(x,pre){
+  const it=x.it, sid=x.sid;
+  if(sid==="vocab"){ return `<div class="ctx">${esc(x.deck)}</div><div class="q">${esc(it[0])}</div><input type="text" id="${pre}in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="en français…">`; }
+  const kind=SEC[sid].kind;
+  if(kind==="fill"){
+    const sent=esc(it[0]).replace("___",'<span class="blank">&nbsp;</span>');
+    return `<div class="q">${sent} <span class="hint">${esc(it[1])}</span></div><input type="text" id="${pre}in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ta réponse (seulement le trou)">`;
+  }
+  if(sid==="comp") return `<div class="ctx">${esc(it[0])}</div><div class="q"><span class="hint">${esc(it[1])}</span></div><input type="text" id="${pre}in" autocomplete="off" spellcheck="false" placeholder="phrase complète…">`;
+  if(sid==="quest") return `<div class="ctx">Réponse donnée :</div><div class="q">• ${esc(it[0])}</div><input type="text" id="${pre}in" autocomplete="off" spellcheck="false" placeholder="ta question… ?">`;
+  if(sid==="trans") return `<div class="q">${esc(it[0])}</div><textarea id="${pre}in" spellcheck="false" placeholder="en français…"></textarea>`;
+  if(sid==="open") return `<div class="q">${esc(it[0])}</div><textarea id="${pre}in" spellcheck="false" placeholder="complète (au moins 7 mots)…"></textarea><div class="note" id="${pre}wc"></div>`;
+  if(sid==="opin") return `<div class="q">${esc(it[0])}</div><div class="note">Donne ton opinion et un argument convaincant (3–4 phrases).</div><textarea id="${pre}in" spellcheck="false" style="min-height:130px"></textarea>`;
+  if(sid==="mcq") return `<div class="q">${esc(it[0])}</div><div class="mcq">${it[1].map((o,j)=>`<label><input type="radio" name="${pre}r${x.id}" value="${j}"> ${"abcd"[j]}) ${esc(o)}</label>`).join("")}</div>`;
+  if(sid==="mail") return `<div class="ctx">${esc(it.title)}</div><pre class="mail">${esc(it.text)}</pre>${it.blanks.map((b,j)=>`<div class="note">${esc(b[0])}</div><input type="text" id="${pre}in${j}" autocomplete="off" spellcheck="false">`).join("")}`;
+  return "";
+}
+function evalItem(x, pre, giveUp){
+  // returns {frac:0..1, html, auto:bool}
+  const it=x.it, sid=x.sid;
+  const val=id=>{const el=document.getElementById(id); return el?el.value:""};
+  if(sid==="vocab"){
+    const alts=vocabAlts(it[1]); const r=giveUp?{ok:false}:checkFill(val(pre+"in"),alts.join("|"));
+    return {frac:r.ok?1:0,auto:true,html:fbHtml(r.ok,`<span class="ans">${esc(it[1])}</span>`,r.why)};
+  }
+  const kind=SEC[sid].kind;
+  if(kind==="fill"){
+    const r=giveUp?{ok:false}:checkFill(val(pre+"in"),it[2]);
+    const shown=it[2].split("|").join(" / ");
+    return {frac:r.ok?1:0,auto:true,html:fbHtml(r.ok,`<span class="ans">${esc(shown)}</span>`,r.why,it[3])};
+  }
+  if(sid==="comp"||sid==="trans"){
+    const r=giveUp?{ok:false,score:0,missing:[]}:checkPattern(val(pre+"in"),it[sid==="comp"?3:2]);
+    const model=it[sid==="comp"?2:1];
+    const cls=r.ok?"ok":(r.score>0?"part":"bad");
+    let miss=r.missing&&r.missing.length&&!r.ok?`<div class="note">Il manque (ou c'est mal écrit) : <span class="diff">${r.missing.map(m=>esc(m.replace(/[\^$()\\]/g,"").replace(/\|/g," / "))).join(" · ")}</span></div>`:"";
+    return {frac:r.score||0,auto:true,html:`<div class="fb ${cls}">${r.ok?"✓ Structure correcte.":"✗ Pas complet."} Modèle : <span class="ans">${esc(model)}</span>${miss}<div class="note">La correction automatique vérifie la structure clé. Compare le reste (accents, accords) avec le modèle.</div></div>`};
+  }
+  if(sid==="quest"){
+    const r=giveUp?{ok:false,score:0}:checkPattern(val(pre+"in"),[it[2]]);
+    const u=norm(val(pre+"in"));
+    const qmark = /\?\s*$/.test(val(pre+"in").trim());
+    let extra = (!giveUp && r.ok && !qmark)?`<div class="note">N'oublie pas le point d'interrogation.</div>`:"";
+    return {frac:r.ok?1:0,auto:true,html:`<div class="fb ${r.ok?"ok":"bad"}">${r.ok?"✓ Question adaptée.":"✗ Question pas adaptée à la réponse."} Exemple : <span class="ans">${esc(it[1])}</span>${extra}<div class="note">Vérifie aussi l'inversion (Travaillez-vous ?) ou est-ce que, et les accents.</div></div>`};
+  }
+  if(sid==="mcq"){
+    const sel=document.querySelector(`input[name="${pre}r${x.id}"]:checked`); const v=sel?+sel.value:-1;
+    document.querySelectorAll(`input[name="${pre}r${x.id}"]`).forEach((inp,j)=>{const l=inp.parentElement; if(j===it[2]) l.classList.add("ok"); else if(j===v) l.classList.add("bad");});
+    const ok=v===it[2];
+    return {frac:ok?1:0,auto:true,html:fbHtml(ok,`<span class="ans">${"abcd"[it[2]]}) ${esc(it[1][it[2]])}</span>`)};
+  }
+  if(sid==="mail"){
+    let n=0, rows="";
+    it.blanks.forEach((b,j)=>{const u=val(pre+"in"+j); const r=giveUp?{ok:false}:checkPattern(u,[b[2]]); if(r.ok) n++; rows+=`<div>${r.ok?"✓":"✗"} ${esc(b[0])} → modèle : <span class="ans">${esc(b[1])}</span></div>`;});
+    return {frac:n/it.blanks.length,auto:true,html:`<div class="fb ${n===it.blanks.length?"ok":(n?"part":"bad")}">${rows}<div class="note">${it.type==="formel"?"Formel : vouvoiement, Madame/Monsieur, formule finale (Salutations distinguées / Cordialement).":"Informel : tutoiement, Salut…, Bises / À bientôt."}</div></div>`};
+  }
+  if(sid==="open"||sid==="opin"){
+    const u=val(pre+"in"); const wc=words(u);
+    const model=sid==="open"?it[1]:it[1]; const rule=sid==="open"?it[2]:"Opinion (À mon avis / Je pense que / Je ne pense pas que + subj.) + argument (parce que) + exemple (Par exemple) + connecteur (Cependant / C'est pourquoi).";
+    const max=sid==="open"?1:3;
+    let warn = sid==="open" && wc<7 ? `<div class="note" style="color:var(--warn)">⚠ Ta suite fait ${wc} mot(s) : il en faut au moins 7.</div>`:"";
+    return {frac:null,auto:false,max,html:`<div class="fb part">Modèle : <span class="ans">${esc(model)}</span><div class="note">À vérifier : ${esc(rule)}</div>${warn}<div class="row selfscore" data-max="${max}">Auto-évaluation : ${[0,0.5,1].map(f=>`<button class="btn small" data-f="${f}">${(f*max).toString().replace(".",",")} / ${max}</button>`).join("")}</div></div>`};
+  }
+}
+function fbHtml(ok,ans,why,note){
+  return `<div class="fb ${ok?"ok":"bad"}">${ok?"✓ Juste.":"✗ Faux."} ${ok?"":"Réponse : "+ans}${!ok&&why?`<div class="note" style="color:var(--warn)">${esc(why)}</div>`:""}${note?`<div class="note">Règle : ${esc(note)}</div>`:""}</div>`;
+}
+function checkP(giveUp){
+  if(P.checked) return next();
+  const x=P.list[P.k];
+  const r=evalItem(x,"p",giveUp);
+  const fb=document.getElementById("fbp");
+  fb.innerHTML=r.html;
+  P.checked=true;
+  const chk=document.getElementById("chk"); chk.textContent="Suivant (Entrée)";
+  document.getElementById("skip").disabled=true;
+  if(r.auto){
+    const ok=r.frac>=0.999; if(ok) P.ok++; else P.wrong.push(x);
+    logResult(x.id, ok, P.review);
+  } else {
+    chk.disabled=true;
+    fb.querySelectorAll(".selfscore button").forEach(b=>b.onclick=()=>{
+      fb.querySelectorAll(".selfscore button").forEach(z=>z.classList.remove("on")); b.classList.add("on");
+      const f=+b.dataset.f; const ok=f>=1; if(!P.selfDone){ if(ok)P.ok++; else P.wrong.push(x); logResult(x.id, ok, P.review); P.selfDone=true;}
+      chk.disabled=false; chk.focus();
+    });
+  }
+}
+function endP(){
+  const done=Math.min(P.k,P.list.length);
+  let h=`<div class="card"><div class="score">${P.ok} / ${done}</div><div class="note">${done? Math.round(100*P.ok/done)+"% juste":""}</div>`;
+  if(P.wrong.length){ h+=`<h3>À revoir</h3><ul class="err-list">${P.wrong.map(x=>`<li>${esc(shortQ(x))} → <b>${esc(shortA(x))}</b></li>`).join("")}</ul>`; }
+  h+=`<div class="row"><button class="btn pri" id="again">Nouvelle série</button><button class="btn" id="home">Retour</button>${P.wrong.length?`<button class="btn" id="redo">Refaire mes fautes</button>`:""}</div></div>`;
+  app.innerHTML=h;
+  document.getElementById("again").onclick=()=>P.review?viewErrors():(P.sid==="vocab"?startVocab(P.deck):startPractice(P.sid));
+  document.getElementById("home").onclick=()=>show(P.sid==="vocab"?"vocab":"home");
+  const rd=document.getElementById("redo"); if(rd) rd.onclick=()=>{const ids=P.wrong.map(x=>x.id); const sid=P.sid; P=null; startPractice(sid,ids,true);};
+}
+function shortQ(x){const it=x.it; if(x.sid==="vocab") return it[0]; const k=SEC[x.sid].kind;
+  if(k==="fill") return it[0].replace("___","…")+" "+it[1]; if(x.sid==="mcq"||x.sid==="open"||x.sid==="opin"||x.sid==="quest"||x.sid==="trans") return it[0]; if(x.sid==="comp") return it[1]+" — "+it[0]; if(x.sid==="mail") return it.title; return "";}
+function shortA(x){const it=x.it; if(x.sid==="vocab") return it[1]; const k=SEC[x.sid].kind;
+  if(k==="fill") return it[2].split("|").join(" / "); if(x.sid==="mcq") return it[1][it[2]]; if(x.sid==="comp") return it[2]; if(x.sid==="quest"||x.sid==="trans"||x.sid==="open"||x.sid==="opin") return it[1]; if(x.sid==="mail") return it.blanks.map(b=>b[1]).join(" · "); return "";}
+
+// ---------- vocab ----------
+function viewVocab(){
+  const d=vocabDecks();
+  let h=`<div class="card"><b>Vocabulaire EN → FR (production)</b><div class="note">Comme l'exige la « matière à connaître » : actif, dans les deux sens. Ici : anglais → français, avec l'article (le/la/un/une) — le genre compte. 20 mots par série.</div></div><div class="grid">`;
+  Object.keys(d).forEach(k=>{h+=`<div class="sec" data-d="${esc(k)}"><b>${esc(k)}</b><div class="meta">${d[k].length} mots</div></div>`;});
+  h+=`</div>`; app.innerHTML=h;
+  app.querySelectorAll(".sec").forEach(el=>el.onclick=()=>startVocab(el.dataset.d));
+}
+function startVocab(deck){
+  const all=vocabDecks()[deck].map((_,i)=>vocabItem(deck,i));
+  P={sid:"vocab",deck,list:pick(all,Math.min(20,all.length)),k:0,ok:0,review:false,wrong:[]};
+  renderP();
+}
+
+// ---------- errors ----------
+function viewErrors(){
+  const ids=Object.keys(ST.errors);
+  let h=`<div class="card"><b>Mes erreurs (${ids.length})</b><div class="note">Une erreur disparaît après 3 bonnes réponses de suite. Commence chaque séance par 5 minutes ici.</div>`;
+  if(!ids.length){ h+=`<p class="muted">Aucune erreur enregistrée pour l'instant.</p></div>`; app.innerHTML=h; return; }
+  const by={}; ids.forEach(id=>{const s=id.split(":")[0]; (by[s]=by[s]||[]).push(id);});
+  h+=`<div class="row"><button class="btn pri" id="revall">Réviser tout (${Math.min(15,ids.length)} au hasard)</button></div><ul class="err-list">`;
+  Object.entries(by).forEach(([s,list])=>{const t=s==="vocab"?"Vocabulaire":SEC[s].n+". "+SEC[s].title; h+=`<li><b>${esc(t)}</b> — ${list.length} <button class="btn small" data-s="${s}">réviser</button></li>`;});
+  h+=`</ul><details><summary class="muted">Voir la liste</summary><ul class="err-list">${ids.map(id=>{try{const x=resolve(id);return `<li>${esc(shortQ(x))} → <b>${esc(shortA(x))}</b> <span class="pill">${ST.errors[id].streak||0}/3</span></li>`}catch(e){return ""}}).join("")}</ul></details>`;
+  h+=`<div class="row"><button class="btn" id="reset">Effacer l'historique</button></div></div>`;
+  app.innerHTML=h;
+  document.getElementById("revall").onclick=()=>startPractice("review",pick(ids,15),true);
+  app.querySelectorAll("button[data-s]").forEach(b=>b.onclick=()=>startPractice(b.dataset.s,pick(by[b.dataset.s],15),true));
+  document.getElementById("reset").onclick=()=>{if(confirm("Effacer toutes les erreurs et statistiques ?")){ST={errors:{},stats:{},history:ST.history};save();updErr();viewErrors();}};
+}
+
+// ---------- mock exam ----------
+let M=null;
+function viewMockStart(){
+  let hist=ST.history.slice(-8).reverse().map(r=>`<li>${esc(r.d)} — <b>${r.s.toString().replace(".",",")} / 100</b> (${r.t} min)</li>`).join("");
+  app.innerHTML=`<div class="card"><b>Examen blanc — même structure que l'examen modèle (/100)</b>
+  <div class="note">14 parties, mêmes points. Fais-le en une fois, sans livre. Les parties ouvertes (4, 12) et la fin de la 11 se corrigent avec le modèle (auto-évaluation honnête). Résultat converti en /14.</div>
+  <div class="row"><button class="btn pri" id="go">Commencer</button></div>
+  ${hist?`<h3>Historique</h3><ul>${hist}</ul>`:""}</div>`;
+  document.getElementById("go").onclick=startMock;
+}
+function startMock(){
+  M={t0:Date.now(),parts:SECTIONS.map(s=>({s,items:s.id==="mail"?pick(itemsOf("mail"),1):pick(itemsOf(s.id),s.mock)})),done:false};
+  let h=`<div class="card"><div class="row" style="justify-content:space-between"><b>Examen blanc</b><span class="timer" id="tm">0:00</span></div><div class="note">Écris seulement ce qui va dans le trou (parties 1–3, 5–7, 10). Les accents comptent.</div></div>`;
+  M.parts.forEach((p,pi)=>{
+    h+=`<div class="card"><b>${p.s.n}. ${esc(p.s.title)}</b> <span class="pts-tag">/ ${p.s.pts}</span><div class="note">${esc(p.s.tip)}</div>`;
+    p.items.forEach((x,ii)=>{ h+=`<div class="mockitem">${renderItemBody(x,"m"+pi+"_"+ii+"_")}<div id="mf${pi}_${ii}"></div></div>`; });
+    h+=`<div class="note" id="mp${pi}"></div></div>`;
+  });
+  h+=`<div class="card"><button class="btn pri" id="corr">Corriger l'examen</button> <span class="note">Vérifie bien avant : la correction est définitive.</span><div id="total"></div></div>`;
+  app.innerHTML=h;
+  timerInt=setInterval(()=>{const s=Math.floor((Date.now()-M.t0)/1000);const el=document.getElementById("tm"); if(el) el.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");},1000);
+  document.getElementById("corr").onclick=correctMock;
+}
+function correctMock(){
+  if(M.done) return; M.done=true; clearInterval(timerInt); timerInt=null;
+  document.getElementById("corr").disabled=true;
+  M.score={}; M.self={};
+  M.parts.forEach((p,pi)=>{
+    const per=p.s.pts/p.items.length;
+    p.items.forEach((x,ii)=>{
+      const r=evalItem(x,"m"+pi+"_"+ii+"_",false);
+      const box=document.getElementById(`mf${pi}_${ii}`); box.innerHTML=r.html;
+      const key=pi+"_"+ii;
+      if(r.auto){
+        let pts = x.sid==="trans"||x.sid==="comp" ? Math.round(r.frac*per*2)/2 : (x.sid==="mail"? r.frac*per : (r.frac>=0.999?per:0));
+        M.score[key]=pts; logResult(x.id, r.frac>=0.999, false);
+        if(x.sid==="trans"||x.sid==="comp"){ // allow override
+          box.insertAdjacentHTML("beforeend",`<div class="row selfscore">Ajuster : ${[0,0.5,1].map(f=>`<button class="btn small" data-k="${key}" data-v="${f*per}">${(f*per).toString().replace(".",",")}</button>`).join("")}</div>`);
+        }
+      } else {
+        M.score[key]=0;
+        box.querySelectorAll(".selfscore button").forEach(b=>{b.dataset.k=key; b.dataset.v=+b.dataset.f*per;});
+      }
+    });
+  });
+  app.querySelectorAll(".selfscore button").forEach(b=>b.onclick=()=>{
+    const k=b.dataset.k; b.parentElement.querySelectorAll("button").forEach(z=>z.classList.remove("on")); b.classList.add("on");
+    M.score[k]=+b.dataset.v; showTotal();
+  });
+  showTotal(true);
+}
+function showTotal(first){
+  let tot=0; const per={};
+  M.parts.forEach((p,pi)=>{let s=0; p.items.forEach((x,ii)=>s+=M.score[pi+"_"+ii]||0); s=Math.round(s*100)/100; per[pi]=s; tot+=s; const el=document.getElementById("mp"+pi); if(el) el.innerHTML=`<b>Score partie : ${s.toString().replace(".",",")} / ${p.s.pts}</b>`;});
+  tot=Math.round(tot*10)/10;
+  const min=Math.round((Date.now()-M.t0)/60000);
+  document.getElementById("total").innerHTML=`<div class="score" style="margin-top:12px">${tot.toString().replace(".",",")} / 100</div><div class="note">= ${(tot*14/100).toFixed(1).replace(".",",")} / 14 pour la partie écrite · ${min} min. Auto-évalue les parties 4 et 12 (boutons), le total se met à jour.</div><div class="row"><button class="btn" id="savemock">Enregistrer le score</button><button class="btn" id="newmock">Nouvel examen blanc</button></div>`;
+  document.getElementById("savemock").onclick=()=>{ST.history.push({d:new Date().toLocaleDateString("fr-BE"),s:tot,t:min});save();document.getElementById("savemock").disabled=true;document.getElementById("savemock").textContent="Enregistré ✓";};
+  document.getElementById("newmock").onclick=()=>show("mock");
+  if(first) document.getElementById("total").scrollIntoView({behavior:"smooth"});
+}
+
+// ---------- rules ----------
+function viewRules(){
+  app.innerHTML=`<div class="card rules">
+<h3>1. Temps (pp. 139–142)</h3>
+<table><tr><th>Temps</th><th>Formation</th><th>Pièges</th></tr>
+<tr><td>Imparfait</td><td>radical de « nous » + -ais, -ais, -ait, -ions, -iez, -aient</td><td>être → j'étais · nous mangions · il commençait</td></tr>
+<tr><td>Futur simple</td><td>infinitif + -ai, -as, -a, -ons, -ez, -ont</td><td>aurai, serai, ferai, irai, pourrai, viendrai, recevrai, enverrai, saurai, devrai</td></tr>
+<tr><td>Conditionnel présent</td><td>radical du futur + terminaisons de l'imparfait</td><td>je voudrais, vous pourriez, il faudrait</td></tr>
+<tr><td>Passé composé</td><td>avoir/être + participe</td><td>être : aller, venir, partir, arriver, naître, descendre… + pronominaux → accord avec le sujet</td></tr>
+<tr><td>Plus-que-parfait</td><td>avoir/être à l'imparfait + participe</td><td>j'avais réservé, elle était partie</td></tr>
+<tr><td>Conditionnel passé</td><td>avoir/être au conditionnel + participe</td><td>j'aurais fait, je serais allé(e)</td></tr>
+<tr><td>Impératif</td><td>présent sans sujet</td><td>-er : tourne (pas de s) · sois/soyez · aie/ayez · sache/sachez · Rendez-vous</td></tr>
+<tr><td>Subjonctif</td><td>radical de « ils » au présent + -e, -es, -e, -ions, -iez, -ent</td><td>sois, aie, fasse, aille, puisse, sache, veuille, vienne, prenne</td></tr>
+<tr><td>Gérondif</td><td>en + radical de « nous » + -ant</td><td>en faisant, en lisant, en changeant · même sujet !</td></tr>
+<tr><td>Passé récent / futur proche</td><td>venir de + inf. / aller + inf.</td><td>je viens de postuler · nous allons signer</td></tr></table>
+<h3>2. Phrases avec si</h3>
+<table><tr><td>si + présent</td><td>→ présent / futur / impératif</td></tr><tr><td>si + imparfait</td><td>→ conditionnel présent</td></tr><tr><td>si + plus-que-parfait</td><td>→ conditionnel passé</td></tr></table>
+<div class="note">Jamais de futur ni de conditionnel juste après « si ».</div>
+<h3>3. Subjonctif ou indicatif</h3>
+<table><tr><th>Subjonctif</th><th>Indicatif</th></tr><tr><td>il faut que, il est nécessaire/important/possible que · vouloir, souhaiter, désirer que · avoir peur, être content/triste, regretter que · douter que · ne pas penser/croire que</td><td>penser, croire, trouver que (affirmatif) · savoir, voir, être sûr, il est clair, il paraît que · <b>espérer que</b></td></tr></table>
+<h3>5. Pronoms relatifs</h3>
+<table><tr><td>qui</td><td>sujet du verbe qui suit</td></tr><tr><td>que / qu'</td><td>COD (un sujet suit) — accord du participe avec avoir</td></tr><tr><td>dont</td><td>remplace « de + … » : parler de, s'occuper de, avoir besoin de, être fier/content de, rêver de</td></tr><tr><td>où</td><td>lieu ou temps (le jour où)</td></tr></table>
+<h3>6. Accord des adjectifs</h3>
+<table><tr><td>-eux → -euse · -if → -ive · -el → -elle · -er → -ère · -et → -ète · -al → -aux (m. pl.)</td></tr><tr><td>bon → bonne · blanc → blanche · franc → franche · gros → grosse · beau/bel/belle · nouveau/nouvel/nouvelle · vieux/vieil/vieille</td></tr><tr><td>Invariables : orange, marron, couleurs composées (bleu foncé), bon marché</td></tr></table>
+<h3>7. Pays et villes</h3>
+<table><tr><th></th><th>aller / être</th><th>venir de</th></tr><tr><td>féminin (ou masc. + voyelle)</td><td>en France, en Iran</td><td>de France, d'Iran</td></tr><tr><td>masculin</td><td>au Canada, au Mexique</td><td>du Canada</td></tr><tr><td>pluriel</td><td>aux États-Unis, aux Pays-Bas</td><td>des États-Unis</td></tr><tr><td>ville</td><td>à Bruxelles, à Anvers, à Londres</td><td>de Bruxelles</td></tr><tr><td>sujet</td><td colspan="2">La Suisse est…, Le Mexique est…, Les Pays-Bas sont…</td></tr></table>
+<h3>8. Comparaison</h3>
+<table><tr><td>adjectif</td><td>plus / moins / aussi + adj. + que · bon → meilleur · mauvais → pire</td></tr><tr><td>nom</td><td>plus de / moins de / autant de + nom + que</td></tr><tr><td>verbe</td><td>verbe + plus / moins / autant que · bien → mieux</td></tr><tr><td>superlatif</td><td>le / la / les plus (moins) + adj. + de : le plus rapide de tous</td></tr></table>
+<h3>9. Questions</h3>
+<div class="note">Quel(le)(s) + nom · où · quand · comment · combien (de) · pourquoi · qui · qu'est-ce que (objet) · qu'est-ce qui (sujet : Qu'est-ce qui manque ?). Inversion : Travaillez-vous ? Va-t-il… ? (-t- entre deux voyelles)</div>
+<h3>5 (M5). Négation</h3>
+<div class="note">ne … pas / plus / jamais / rien / personne / nulle part / aucun(e) / ni … ni. Au passé composé : je n'ai rien vu · je n'ai vu personne. Personne ne… / Rien ne… en sujet.</div>
+<h3>12. Opinion</h3>
+<div class="note">À mon avis, … / Selon moi, … / Je pense que + ind. / Je ne pense pas que + subj. → parce que … → Par exemple, … → Cependant / C'est pourquoi / Il faudrait …</div>
+<h3>13. Courriel</h3>
+<table><tr><th></th><th>Début</th><th>Fin</th></tr><tr><td>Formel</td><td>Madame, Monsieur, · Madame, · Monsieur,</td><td>Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées. · Salutations distinguées, · Cordialement,</td></tr><tr><td>Informel</td><td>Salut Marc ! · Coucou, · Cher Marc,</td><td>Bises, · À bientôt ! · Bisous,</td></tr></table>
+<div class="note">Relance : « Sauf erreur de notre part, vous n'avez pas réglé la facture n° … dont la date d'échéance était le … » · « Nous vous prions de bien vouloir régler… » · « Nous accusons bonne réception de… »</div>
+</div>`;
+}
+
+updErr(); viewHome();
+</script>
+</body>
+</html>
